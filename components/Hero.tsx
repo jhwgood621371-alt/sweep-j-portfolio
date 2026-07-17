@@ -67,6 +67,7 @@ export function Hero() {
             opacity: textOpacity,
             rotateX: tiltX,
             rotateY: tiltY,
+            transformPerspective: 800,
           }}
         >
           <h1 className="text-5xl font-light tracking-[0.2em] text-ice md:text-7xl">
