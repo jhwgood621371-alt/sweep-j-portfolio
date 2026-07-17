@@ -1,7 +1,23 @@
+import { Hero } from '@/components/Hero';
+import { About } from '@/components/About';
+import { Music } from '@/components/Music';
+import { Gallery } from '@/components/Gallery';
+import { Tour } from '@/components/Tour';
+import { Contact } from '@/components/Contact';
+import { SideNav } from '@/components/SideNav';
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-3xl font-light tracking-[0.2em] text-ice">SWEEP J</h1>
-    </main>
+    <>
+      <SideNav />
+      <main>
+        <Hero />
+        <About />
+        <Music />
+        <Gallery />
+        <Tour />
+        <Contact />
+      </main>
+    </>
   );
 }
