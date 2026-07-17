@@ -1,0 +1,24 @@
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { Hero } from './Hero';
+
+vi.mock('@/lib/useReveal', () => ({
+  useReveal: () => ({ ref: { current: null }, isVisible: true }),
+}));
+
+vi.mock('@/lib/useParallax', () => ({
+  useParallax: () => 0,
+}));
+
+describe('Hero', () => {
+  it('renders the DJ name and tagline from site content', () => {
+    render(<Hero />);
+    expect(screen.getByRole('heading', { name: 'SWEEP J' })).toBeInTheDocument();
+    expect(screen.getByText('Electronic / Selector')).toBeInTheDocument();
+  });
+
+  it('renders the hero section with id="hero" for anchor navigation', () => {
+    render(<Hero />);
+    expect(document.getElementById('hero')).toBeInTheDocument();
+  });
+});
