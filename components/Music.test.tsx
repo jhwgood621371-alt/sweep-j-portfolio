@@ -37,4 +37,9 @@ describe('Music', () => {
       siteContent.music.youtubeUrl
     );
   });
+
+  it('renders the section eyebrow numbering in the heading', () => {
+    render(<Music />);
+    expect(screen.getByRole('heading', { name: '02 — Music' })).toBeInTheDocument();
+  });
 });
