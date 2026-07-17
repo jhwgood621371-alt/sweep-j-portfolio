@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import Home from './page';
 
 vi.mock('@/lib/useReveal', () => ({
@@ -24,5 +24,10 @@ describe('Home page', () => {
   it('renders the side navigation alongside the sections', () => {
     render(<Home />);
     expect(document.querySelector('nav[aria-label="Section navigation"]')).toBeInTheDocument();
+  });
+
+  it('renders a fixed grain overlay above the page content', () => {
+    render(<Home />);
+    expect(screen.getByTestId('grain-overlay')).toBeInTheDocument();
   });
 });
