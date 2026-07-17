@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useReveal } from '@/lib/useReveal';
 import { siteContent } from '@/data/site-content';
@@ -8,8 +8,24 @@ import { siteContent } from '@/data/site-content';
 export function Gallery() {
   const { ref, isVisible } = useReveal<HTMLDivElement>();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const images = siteContent.gallery;
   const selectedImage = selectedIndex !== null ? images[selectedIndex] : null;
+
+  useEffect(() => {
+    if (!selectedImage) return;
+
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedIndex(null);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [selectedImage]);
 
   return (
     <section id="gallery" className="bg-obsidian px-8 py-32">
@@ -44,6 +60,7 @@ export function Gallery() {
           onClick={() => setSelectedIndex(null)}
         >
           <button
+            ref={closeButtonRef}
             type="button"
             aria-label="Close image"
             onClick={() => setSelectedIndex(null)}

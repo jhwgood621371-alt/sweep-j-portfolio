@@ -41,7 +41,7 @@ describe('useActiveSection', () => {
             target: document.getElementById('about'),
             isIntersecting: true,
             intersectionRatio: 0.8,
-          } as IntersectionObserverEntry,
+          } as unknown as IntersectionObserverEntry,
         ],
         observer as unknown as IntersectionObserver
       );

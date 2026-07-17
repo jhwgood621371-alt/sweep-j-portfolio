@@ -33,4 +33,12 @@ describe('Gallery', () => {
     fireEvent.click(screen.getByLabelText('Close image'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('closes the lightbox when the Escape key is pressed', () => {
+    render(<Gallery />);
+    fireEvent.click(screen.getByLabelText(`View image: ${siteContent.gallery[0].alt}`));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });
