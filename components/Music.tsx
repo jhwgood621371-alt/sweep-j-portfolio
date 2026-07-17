@@ -1,31 +1,27 @@
 'use client';
 
-import { useReveal } from '@/lib/useReveal';
 import { siteContent } from '@/data/site-content';
+import { Reveal } from './Reveal';
 
 export function Music() {
-  const { ref, isVisible } = useReveal<HTMLDivElement>();
   const { spotifyEmbedUrl, soundcloudUrl, youtubeUrl } = siteContent.music;
   const spotifyOpenUrl = spotifyEmbedUrl.replace('/embed/', '/');
 
   return (
     <section id="music" className="bg-obsidian px-8 py-32">
-      <div
-        ref={ref}
-        className={`mx-auto flex max-w-3xl flex-col gap-8 transition-all duration-700 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-        }`}
-      >
-        <h2 className="text-sm uppercase tracking-[0.3em] text-platinum">Music</h2>
-        <iframe
-          title="Spotify player"
-          src={spotifyEmbedUrl}
-          width="100%"
-          height="352"
-          style={{ borderRadius: 12, border: 0 }}
-          loading="lazy"
-        />
-        <div className="flex flex-wrap gap-4">
+      <div className="mx-auto flex max-w-3xl flex-col gap-8">
+        <Reveal className="flex flex-col gap-8">
+          <h2 className="text-sm uppercase tracking-[0.3em] text-platinum">Music</h2>
+          <iframe
+            title="Spotify player"
+            src={spotifyEmbedUrl}
+            width="100%"
+            height="352"
+            style={{ borderRadius: 12, border: 0 }}
+            loading="lazy"
+          />
+        </Reveal>
+        <Reveal delayMs={150} className="flex flex-wrap gap-4">
           <a
             href={spotifyOpenUrl}
             target="_blank"
@@ -50,7 +46,7 @@ export function Music() {
           >
             Watch on YouTube
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useReveal } from '@/lib/useReveal';
 import { siteContent } from '@/data/site-content';
+import { Reveal } from './Reveal';
 
 export function Gallery() {
-  const { ref, isVisible } = useReveal<HTMLDivElement>();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const images = siteContent.gallery;
@@ -29,24 +28,22 @@ export function Gallery() {
 
   return (
     <section id="gallery" className="bg-obsidian px-8 py-32">
-      <div
-        ref={ref}
-        className={`mx-auto max-w-5xl transition-all duration-700 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-        }`}
-      >
-        <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">Gallery</h2>
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">Gallery</h2>
+        </Reveal>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {images.map((image, index) => (
-            <button
-              key={image.src}
-              type="button"
-              aria-label={`View image: ${image.alt}`}
-              onClick={() => setSelectedIndex(index)}
-              className="relative aspect-square overflow-hidden bg-charcoal"
-            >
-              <Image src={image.src} alt={image.alt} fill className="object-cover" />
-            </button>
+            <Reveal key={image.src} scale delayMs={index * 80}>
+              <button
+                type="button"
+                aria-label={`View image: ${image.alt}`}
+                onClick={() => setSelectedIndex(index)}
+                className="relative aspect-square w-full overflow-hidden bg-charcoal"
+              >
+                <Image src={image.src} alt={image.alt} fill className="object-cover" />
+              </button>
+            </Reveal>
           ))}
         </div>
       </div>
