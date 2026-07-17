@@ -15,7 +15,11 @@ describe('Tour', () => {
   });
 
   afterAll(() => {
-    process.env.TZ = originalTZ;
+    if (originalTZ === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = originalTZ;
+    }
   });
 
   it('renders one ticket link per tour date with venue, city and correct href', () => {
