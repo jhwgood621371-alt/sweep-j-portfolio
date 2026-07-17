@@ -21,4 +21,9 @@ describe('Hero', () => {
     render(<Hero />);
     expect(document.getElementById('hero')).toBeInTheDocument();
   });
+
+  it('renders a scroll cue indicator', () => {
+    render(<Hero />);
+    expect(screen.getByTestId('scroll-cue')).toBeInTheDocument();
+  });
 });
