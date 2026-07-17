@@ -48,7 +48,7 @@ export const siteContent: SiteContent = {
     ],
   },
   music: {
-    spotifyEmbedUrl: 'https://open.spotify.com/embed/artist/2fyb7g3Oz4H3JdBuCy0TXW',
+    spotifyEmbedUrl: 'https://open.spotify.com/embed/playlist/1c0g4QMISTEuDpNlGJaxBN',
     soundcloudUrl: 'https://soundcloud.com/sweepj',
     youtubeUrl: 'https://www.youtube.com/@SweepJ',
   },
