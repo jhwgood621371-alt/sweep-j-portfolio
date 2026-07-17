@@ -99,4 +99,13 @@ describe('Gallery', () => {
     fireEvent.keyDown(document, { key: 'ArrowLeft' });
     expect(screen.getByRole('dialog', { name: siteContent.gallery[0].alt })).toBeInTheDocument();
   });
+
+  it('does not steal focus back to the close button when navigating images', () => {
+    render(<Gallery />);
+    fireEvent.click(screen.getByLabelText(`View image: ${siteContent.gallery[0].alt}`));
+    const nextButton = screen.getByLabelText('Next image');
+    nextButton.focus();
+    fireEvent.click(nextButton);
+    expect(document.activeElement).toBe(nextButton);
+  });
 });

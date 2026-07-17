@@ -39,7 +39,7 @@ export function Gallery() {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, showPrevious, showNext]);
+  }, [selectedIndex !== null, showPrevious, showNext]);
 
   return (
     <section id="gallery" className="bg-obsidian px-8 py-32">
