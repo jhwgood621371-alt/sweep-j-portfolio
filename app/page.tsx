@@ -9,6 +9,7 @@ import { SideNav } from '@/components/SideNav';
 export default function Home() {
   return (
     <>
+      <div className="grain-overlay" aria-hidden="true" data-testid="grain-overlay" />
       <SideNav />
       <main>
         <Hero />

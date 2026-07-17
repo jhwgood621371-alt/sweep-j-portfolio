@@ -48,4 +48,10 @@ describe('Tour with upcoming dates', () => {
     expect(screen.getByText('Aug 15, 2026')).toBeInTheDocument();
     expect(screen.getByText('Sep 5, 2026')).toBeInTheDocument();
   });
+
+  it('renders a line-drawing divider between the heading and the date list', async () => {
+    const { Tour } = await import('./Tour');
+    render(<Tour />);
+    expect(screen.getByTestId('tour-divider')).toBeInTheDocument();
+  });
 });

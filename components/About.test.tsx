@@ -25,4 +25,15 @@ describe('About', () => {
     render(<About />);
     expect(document.getElementById('about')).toBeInTheDocument();
   });
+
+  it('renders the section eyebrow numbering as a heading', () => {
+    render(<About />);
+    expect(screen.getByRole('heading', { name: '01 — About' })).toBeInTheDocument();
+  });
+
+  it('applies a hover-triggered underline class to each stat label', () => {
+    render(<About />);
+    const label = screen.getByText(siteContent.about.stats[0].label);
+    expect(label.className).toContain('group-hover:border-ember');
+  });
 });

@@ -37,4 +37,19 @@ describe('SideNav', () => {
       behavior: 'smooth',
     });
   });
+
+  it('renders the section label hidden by default for inactive sections', () => {
+    render(<SideNav />);
+    expect(screen.getByText('About').className).toContain('opacity-0');
+  });
+
+  it('shows the label immediately for the active section', () => {
+    render(<SideNav />);
+    expect(screen.getByText('Music').className).toContain('opacity-100');
+  });
+
+  it('applies the active ring styling to the current section dot', () => {
+    render(<SideNav />);
+    expect(screen.getByLabelText('Go to Music').className).toContain('ring-ember');
+  });
 });

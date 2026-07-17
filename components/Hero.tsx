@@ -1,6 +1,8 @@
 'use client';
 
+import { useRef, type MouseEvent } from 'react';
 import Image from 'next/image';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useParallax } from '@/lib/useParallax';
 import { siteContent } from '@/data/site-content';
 import { Reveal } from './Reveal';
@@ -11,8 +13,38 @@ export function Hero() {
   const bgScale = 1 + Math.min(bgOffset, 220) / 1000;
   const textOpacity = Math.max(1 - textOffset / 260, 0);
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const tiltX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), {
+    stiffness: 150,
+    damping: 20,
+  });
+  const tiltY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), {
+    stiffness: 150,
+    damping: 20,
+  });
+
+  function handleMouseMove(event: MouseEvent<HTMLElement>) {
+    const bounds = sectionRef.current?.getBoundingClientRect();
+    if (!bounds) return;
+    mouseX.set((event.clientX - bounds.left) / bounds.width - 0.5);
+    mouseY.set((event.clientY - bounds.top) / bounds.height - 0.5);
+  }
+
+  function handleMouseLeave() {
+    mouseX.set(0);
+    mouseY.set(0);
+  }
+
   return (
-    <section id="hero" className="relative h-screen w-full overflow-hidden bg-obsidian">
+    <section
+      id="hero"
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative h-screen w-full overflow-hidden bg-obsidian"
+    >
       <div
         className="absolute inset-0"
         style={{ transform: `translateY(${bgOffset}px) scale(${bgScale})` }}
@@ -25,11 +57,18 @@ export function Hero() {
           className="object-cover object-top opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent" />
+        <div className="hero-grain absolute inset-0" aria-hidden="true" />
       </div>
       <Reveal className="relative z-10 flex h-full flex-col items-start justify-end px-8 pb-24">
-        <div
+        <motion.div
           className="flex flex-col gap-3"
-          style={{ transform: `translateY(${-textOffset}px)`, opacity: textOpacity }}
+          style={{
+            y: -textOffset,
+            opacity: textOpacity,
+            rotateX: tiltX,
+            rotateY: tiltY,
+            transformPerspective: 800,
+          }}
         >
           <h1 className="text-5xl font-light tracking-[0.2em] text-ice md:text-7xl">
             {siteContent.hero.name}
@@ -37,8 +76,16 @@ export function Hero() {
           <p className="text-sm uppercase tracking-[0.3em] text-platinum">
             {siteContent.hero.tagline}
           </p>
-        </div>
+        </motion.div>
       </Reveal>
+      <div
+        aria-hidden="true"
+        data-testid="scroll-cue"
+        className="absolute bottom-8 left-1/2 flex flex-col items-center gap-2 animate-scroll-cue"
+      >
+        <span className="h-10 w-px bg-platinum/40" />
+        <span className="text-[10px] uppercase tracking-[0.3em] text-platinum/70">Scroll</span>
+      </div>
     </section>
   );
 }
