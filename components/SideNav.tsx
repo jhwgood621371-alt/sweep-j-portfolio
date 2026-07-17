@@ -23,18 +23,33 @@ export function SideNav() {
       aria-label="Section navigation"
       className="fixed right-6 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-4 md:flex"
     >
-      {SECTIONS.map((section) => (
-        <button
-          key={section.id}
-          type="button"
-          aria-label={`Go to ${section.label}`}
-          aria-current={activeId === section.id ? 'true' : undefined}
-          onClick={() => handleClick(section.id)}
-          className={`h-2 w-2 rounded-full transition-colors duration-300 ${
-            activeId === section.id ? 'bg-ice' : 'bg-platinum/40'
-          }`}
-        />
-      ))}
+      {SECTIONS.map((section) => {
+        const isActive = activeId === section.id;
+        return (
+          <div key={section.id} className="group flex items-center justify-end gap-3">
+            <span
+              className={`text-xs uppercase tracking-[0.2em] text-ice transition-all duration-300 ${
+                isActive
+                  ? 'translate-x-0 opacity-100'
+                  : 'translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+              }`}
+            >
+              {section.label}
+            </span>
+            <button
+              type="button"
+              aria-label={`Go to ${section.label}`}
+              aria-current={isActive ? 'true' : undefined}
+              onClick={() => handleClick(section.id)}
+              className={`h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
+                isActive
+                  ? 'scale-125 bg-ember ring-2 ring-ember/40 ring-offset-2 ring-offset-obsidian'
+                  : 'bg-platinum/40 group-hover:bg-ice'
+              }`}
+            />
+          </div>
+        );
+      })}
     </nav>
   );
 }
