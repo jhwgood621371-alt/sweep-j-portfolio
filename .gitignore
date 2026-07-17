@@ -3,3 +3,4 @@ node_modules/
 .superpowers/
 .env
 .env.local
+.vercel
