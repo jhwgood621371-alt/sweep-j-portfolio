@@ -1,13 +1,20 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { Tour } from './Tour';
-import { siteContent } from '@/data/site-content';
 
 vi.mock('@/lib/useReveal', () => ({
   useReveal: () => ({ ref: { current: null }, isVisible: true }),
 }));
 
-describe('Tour', () => {
+const mockTour = [
+  { date: '2026-08-15', city: 'Seoul, KR', venue: 'Club Vent', ticketUrl: 'https://example.com/tickets/seoul' },
+  { date: '2026-09-05', city: 'Busan, KR', venue: 'Neon Room', ticketUrl: 'https://example.com/tickets/busan' },
+];
+
+vi.mock('@/data/site-content', () => ({
+  siteContent: { tour: mockTour },
+}));
+
+describe('Tour with upcoming dates', () => {
   const originalTZ = process.env.TZ;
 
   beforeAll(() => {
@@ -22,21 +29,22 @@ describe('Tour', () => {
     }
   });
 
-  it('renders one ticket link per tour date with venue, city and correct href', () => {
+  it('renders one ticket link per tour date with venue, city and correct href', async () => {
+    const { Tour } = await import('./Tour');
     render(<Tour />);
     const rows = screen.getAllByRole('link', { name: 'Tickets' });
-    expect(rows).toHaveLength(siteContent.tour.length);
+    expect(rows).toHaveLength(mockTour.length);
 
-    const first = siteContent.tour[0];
+    const first = mockTour[0];
     expect(screen.getByText(`${first.venue} — ${first.city}`)).toBeInTheDocument();
     expect(rows[0]).toHaveAttribute('href', first.ticketUrl);
   });
 
-  it('formats tour dates correctly in UTC to avoid timezone-shift day rollback', () => {
+  it('formats tour dates correctly in UTC to avoid timezone-shift day rollback', async () => {
+    const { Tour } = await import('./Tour');
     render(<Tour />);
-    // The first tour date is '2026-08-15', should always display as 'Aug 15, 2026' regardless of timezone
-    // This test is pinned to America/Los_Angeles (UTC-7/UTC-8) to ensure the fix catches the day-rollback bug:
-    // without timeZone: 'UTC', new Date('2026-08-15') would display as 'Aug 14, 2026'
+    // Pinned to America/Los_Angeles (UTC-7/UTC-8) so the timeZone: 'UTC' fix is
+    // actually exercised: without it, '2026-08-15' would display as 'Aug 14, 2026'.
     expect(screen.getByText('Aug 15, 2026')).toBeInTheDocument();
     expect(screen.getByText('Sep 5, 2026')).toBeInTheDocument();
   });

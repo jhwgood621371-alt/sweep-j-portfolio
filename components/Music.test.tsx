@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Music } from './Music';
+import { siteContent } from '@/data/site-content';
 
 vi.mock('@/lib/useReveal', () => ({
   useReveal: () => ({ ref: { current: null }, isVisible: true }),
@@ -10,14 +11,14 @@ describe('Music', () => {
   it('renders a Spotify iframe pointing at the configured embed url', () => {
     render(<Music />);
     const iframe = screen.getByTitle('Spotify player') as HTMLIFrameElement;
-    expect(iframe.src).toContain('/embed/artist/placeholder');
+    expect(iframe.src).toContain(siteContent.music.spotifyEmbedUrl);
   });
 
   it('renders an Open on Spotify fallback link derived from the embed url', () => {
     render(<Music />);
     expect(screen.getByRole('link', { name: 'Open on Spotify' })).toHaveAttribute(
       'href',
-      'https://open.spotify.com/artist/placeholder'
+      siteContent.music.spotifyEmbedUrl.replace('/embed/', '/')
     );
   });
 
@@ -25,7 +26,15 @@ describe('Music', () => {
     render(<Music />);
     expect(screen.getByRole('link', { name: 'Listen on SoundCloud' })).toHaveAttribute(
       'href',
-      'https://soundcloud.com/sweepj'
+      siteContent.music.soundcloudUrl
+    );
+  });
+
+  it('renders a YouTube link pointing at the configured url', () => {
+    render(<Music />);
+    expect(screen.getByRole('link', { name: 'Watch on YouTube' })).toHaveAttribute(
+      'href',
+      siteContent.music.youtubeUrl
     );
   });
 });

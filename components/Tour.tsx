@@ -26,7 +26,7 @@ export function Tour() {
       >
         <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">Tour</h2>
         {dates.length === 0 ? (
-          <p className="text-ice/70">No upcoming dates — check back soon.</p>
+          <p className="text-ice/70">Coming Soon</p>
         ) : (
           <ul className="flex flex-col divide-y divide-platinum/20">
             {dates.map((date) => (

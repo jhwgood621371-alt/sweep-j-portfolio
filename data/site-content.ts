@@ -23,6 +23,7 @@ export interface SiteContent {
   music: {
     spotifyEmbedUrl: string;
     soundcloudUrl: string;
+    youtubeUrl: string;
   };
   gallery: GalleryImage[];
   tour: TourDate[];
@@ -39,16 +40,17 @@ export const siteContent: SiteContent = {
     photoSrc: '/assets/profile.jpg',
   },
   about: {
-    bio: 'Sweep J is an electronic music selector known for weaving deep, driving grooves into sets built for late nights and dark rooms. Rooted in the underground, refined for the main stage.',
+    bio: 'While in high school, Sweep J happened to watch the Ultra Music Festival on YouTube and fell in love with the charm of EDM. After studying music composition, he began producing EDM and started his DJ career in 2017. He has collaborated with numerous Korean artists in the Electro House genre and gained significant attention in the domestic market with his track "One Two."',
     stats: [
-      { label: 'Years Active', value: '5+' },
-      { label: 'Genre', value: 'Electronic' },
+      { label: 'Years Active', value: '9 Years' },
+      { label: 'Genre', value: 'Tech House, Trance' },
       { label: 'Based In', value: 'Seoul' },
     ],
   },
   music: {
-    spotifyEmbedUrl: 'https://open.spotify.com/embed/artist/placeholder',
+    spotifyEmbedUrl: 'https://open.spotify.com/embed/artist/2fyb7g3Oz4H3JdBuCy0TXW',
     soundcloudUrl: 'https://soundcloud.com/sweepj',
+    youtubeUrl: 'https://www.youtube.com/@SweepJ',
   },
   gallery: [
     { src: '/assets/gallery-1.jpg', alt: 'Sweep J performing live at a club show' },
@@ -56,12 +58,9 @@ export const siteContent: SiteContent = {
     { src: '/assets/gallery-3.jpg', alt: 'Crowd shot from a Sweep J performance' },
     { src: '/assets/gallery-4.jpg', alt: 'Sweep J portrait in the booth' },
   ],
-  tour: [
-    { date: '2026-08-15', city: 'Seoul, KR', venue: 'Club Vent', ticketUrl: 'https://example.com/tickets/seoul' },
-    { date: '2026-09-05', city: 'Busan, KR', venue: 'Neon Room', ticketUrl: 'https://example.com/tickets/busan' },
-  ],
+  tour: [],
   contact: {
     email: 'sweepj.kr@gmail.com',
-    instagramUrl: 'https://instagram.com/sweepj',
+    instagramUrl: 'https://www.instagram.com/sweepj_/',
   },
 };

@@ -5,7 +5,7 @@ import { siteContent } from '@/data/site-content';
 
 export function Music() {
   const { ref, isVisible } = useReveal<HTMLDivElement>();
-  const { spotifyEmbedUrl, soundcloudUrl } = siteContent.music;
+  const { spotifyEmbedUrl, soundcloudUrl, youtubeUrl } = siteContent.music;
   const spotifyOpenUrl = spotifyEmbedUrl.replace('/embed/', '/');
 
   return (
@@ -41,6 +41,14 @@ export function Music() {
             className="w-fit border border-platinum/40 px-6 py-3 text-xs uppercase tracking-[0.2em] text-ice transition-colors duration-300 hover:border-ice"
           >
             Listen on SoundCloud
+          </a>
+          <a
+            href={youtubeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="w-fit border border-platinum/40 px-6 py-3 text-xs uppercase tracking-[0.2em] text-ice transition-colors duration-300 hover:border-ice"
+          >
+            Watch on YouTube
           </a>
         </div>
       </div>
