@@ -17,7 +17,7 @@ export function Hero() {
           alt={`${siteContent.hero.name} portrait`}
           fill
           priority
-          className="object-cover opacity-70"
+          className="object-cover object-top opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent" />
       </div>
