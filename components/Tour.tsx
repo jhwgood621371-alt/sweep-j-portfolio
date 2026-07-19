@@ -21,7 +21,9 @@ export function Tour() {
     <section id="tour" className="bg-obsidian px-8 py-32">
       <div className="mx-auto max-w-3xl">
         <Reveal>
-          <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">04 — Tour</h2>
+          <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">
+            <span className="font-mono">[ 04 ]</span> Tour
+          </h2>
         </Reveal>
         <div
           ref={dividerRef}

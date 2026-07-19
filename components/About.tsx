@@ -8,7 +8,9 @@ export function About() {
     <section id="about" className="bg-obsidian px-8 py-32">
       <div className="mx-auto flex max-w-3xl flex-col gap-10">
         <Reveal>
-          <h2 className="mb-4 text-sm uppercase tracking-[0.3em] text-platinum">01 — About</h2>
+          <h2 className="mb-4 text-sm uppercase tracking-[0.3em] text-platinum">
+            <span className="font-mono">[ 01 ]</span> About
+          </h2>
           <p className="border-l border-platinum/20 pl-6 text-lg leading-relaxed text-ice/90 md:text-xl">
             {siteContent.about.bio}
           </p>

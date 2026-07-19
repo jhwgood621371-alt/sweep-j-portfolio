@@ -40,7 +40,9 @@ export function Contact() {
       />
       <div className="relative mx-auto flex max-w-3xl flex-col items-start gap-6">
         <Reveal>
-          <h2 className="text-sm uppercase tracking-[0.3em] text-platinum">05 — Contact</h2>
+          <h2 className="text-sm uppercase tracking-[0.3em] text-platinum">
+            <span className="font-mono">[ 05 ]</span> Contact
+          </h2>
         </Reveal>
         <Reveal delayMs={150} className="flex flex-col items-start gap-6">
           <motion.a

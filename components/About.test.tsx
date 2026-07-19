@@ -28,7 +28,7 @@ describe('About', () => {
 
   it('renders the section eyebrow numbering as a heading', () => {
     render(<About />);
-    expect(screen.getByRole('heading', { name: '01 — About' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '[ 01 ] About' })).toBeInTheDocument();
   });
 
   it('applies a hover-triggered underline class to each stat label', () => {

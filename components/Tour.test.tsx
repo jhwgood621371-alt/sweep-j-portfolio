@@ -54,4 +54,10 @@ describe('Tour with upcoming dates', () => {
     render(<Tour />);
     expect(screen.getByTestId('tour-divider')).toBeInTheDocument();
   });
+
+  it('renders the section eyebrow numbering as a heading', async () => {
+    const { Tour } = await import('./Tour');
+    render(<Tour />);
+    expect(screen.getByRole('heading', { name: '[ 04 ] Tour' })).toBeInTheDocument();
+  });
 });
