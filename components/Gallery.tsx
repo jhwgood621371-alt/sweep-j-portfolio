@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { siteContent } from '@/data/site-content';
+import { BracketFrame } from './BracketFrame';
 import { Reveal } from './Reveal';
 
 export function Gallery() {
@@ -45,7 +46,9 @@ export function Gallery() {
     <section id="gallery" className="bg-obsidian px-8 py-32">
       <div className="mx-auto max-w-5xl">
         <Reveal>
-          <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">03 — Gallery</h2>
+          <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">
+            <span className="font-mono">[ 03 ]</span> Gallery
+          </h2>
         </Reveal>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {images.map((image, index) => (
@@ -62,6 +65,13 @@ export function Gallery() {
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
+                <BracketFrame />
+                <span
+                  aria-hidden="true"
+                  className="absolute left-2 top-2 font-mono text-[10px] text-platinum/70 transition-colors duration-300 group-hover:text-ember"
+                >
+                  {`[${index + 1}]`}
+                </span>
                 <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-obsidian/90 to-transparent px-3 py-2 text-left text-xs text-ice transition-transform duration-300 group-hover:translate-y-0">
                   {image.alt}
                 </span>

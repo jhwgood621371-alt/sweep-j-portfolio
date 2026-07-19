@@ -61,7 +61,18 @@ describe('Gallery', () => {
 
   it('renders the section eyebrow numbering', () => {
     render(<Gallery />);
-    expect(screen.getByRole('heading', { name: '03 — Gallery' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '[ 03 ] Gallery' })).toBeInTheDocument();
+  });
+
+  it('renders a bracket-frame corner overlay on each thumbnail', () => {
+    render(<Gallery />);
+    expect(screen.getAllByTestId('bracket-frame')).toHaveLength(siteContent.gallery.length);
+  });
+
+  it('renders a numbered HUD tag on each thumbnail', () => {
+    render(<Gallery />);
+    expect(screen.getByText('[1]')).toBeInTheDocument();
+    expect(screen.getByText(`[${siteContent.gallery.length}]`)).toBeInTheDocument();
   });
 
   it('shows the next image when the Next button is clicked', () => {
