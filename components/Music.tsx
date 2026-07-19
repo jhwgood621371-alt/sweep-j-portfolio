@@ -36,8 +36,13 @@ export function Music() {
   };
 
   return (
-    <section id="music" className="bg-obsidian px-8 py-32">
-      <div className="mx-auto flex max-w-3xl flex-col gap-8">
+    <section id="music" className="relative overflow-hidden bg-obsidian px-8 py-32">
+      <div
+        aria-hidden="true"
+        data-testid="music-blob"
+        className="pointer-events-none absolute -right-40 -top-20 h-96 w-96 rounded-full bg-gradient-to-br from-ember/10 via-platinum/10 to-transparent blur-3xl animate-blob-drift"
+      />
+      <div className="relative mx-auto flex max-w-3xl flex-col gap-8">
         <Reveal className="flex flex-col gap-8">
           <h2 className="text-sm uppercase tracking-[0.3em] text-platinum">
             <span className="font-mono">[ 02 ]</span> Music

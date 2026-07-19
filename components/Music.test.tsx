@@ -63,4 +63,9 @@ describe('Music', () => {
     ).toBeInTheDocument();
     expect(screen.getByAltText('Crystal sound-spark icon representing YouTube')).toBeInTheDocument();
   });
+
+  it('renders a decorative glow blob behind the content', () => {
+    render(<Music />);
+    expect(screen.getByTestId('music-blob')).toBeInTheDocument();
+  });
 });
