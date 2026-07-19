@@ -11,13 +11,13 @@ const WORDMARK_DELAY_MS = 1400;
 const HOLD_MS = 800;
 const TOTAL_MS = WORDMARK_DELAY_MS + HOLD_MS;
 
-// Safely read intro played flag, treating any storage error as "not played"
+// Safely read intro played flag, treating any storage error as "already played"
 function safeGetIntroPlayed(): boolean {
   try {
     return !!sessionStorage.getItem('introPlayed');
   } catch {
-    // Fail safe: if storage is unavailable, skip intro
-    return false;
+    // Fail safe: if storage is unavailable, skip intro by treating it as already played
+    return true;
   }
 }
 
