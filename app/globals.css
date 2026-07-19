@@ -7,6 +7,7 @@
   --color-ice: #e6edf0;
   --color-ember: #c9915a;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 :root {
