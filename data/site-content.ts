@@ -16,6 +16,10 @@ export interface SiteContent {
     tagline: string;
     photoSrc: string;
   };
+  slogan: {
+    lineOne: string;
+    lineTwo: string;
+  };
   about: {
     bio: string;
     stats: { label: string; value: string }[];
@@ -38,6 +42,10 @@ export const siteContent: SiteContent = {
     name: 'SWEEP J',
     tagline: 'Electronic / Selector',
     photoSrc: '/assets/profile.jpg',
+  },
+  slogan: {
+    lineOne: 'EVERYONE WANTS.',
+    lineTwo: "EVERYONE'S ONE.",
   },
   about: {
     bio: 'While in high school, Sweep J happened to watch the Ultra Music Festival on YouTube and fell in love with the charm of EDM. After studying music composition, he began producing EDM and started his DJ career in 2017. He has collaborated with numerous Korean artists in the Electro House genre and gained significant attention in the domestic market with his track "One Two."',

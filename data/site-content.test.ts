@@ -7,6 +7,11 @@ describe('siteContent', () => {
     expect(siteContent.hero.tagline.length).toBeGreaterThan(0);
   });
 
+  it('has a two-line slogan', () => {
+    expect(siteContent.slogan.lineOne.length).toBeGreaterThan(0);
+    expect(siteContent.slogan.lineTwo.length).toBeGreaterThan(0);
+  });
+
   it('has a non-empty bio and at least one stat', () => {
     expect(siteContent.about.bio.length).toBeGreaterThan(0);
     expect(siteContent.about.stats.length).toBeGreaterThan(0);
