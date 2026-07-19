@@ -36,4 +36,14 @@ describe('About', () => {
     const label = screen.getByText(siteContent.about.stats[0].label);
     expect(label.className).toContain('group-hover:border-ember');
   });
+
+  it('renders a decorative glow blob behind the content', () => {
+    render(<About />);
+    expect(screen.getByTestId('about-blob')).toBeInTheDocument();
+  });
+
+  it('wraps the stats block in a bracket-frame panel', () => {
+    render(<About />);
+    expect(screen.getByTestId('bracket-frame')).toBeInTheDocument();
+  });
 });
