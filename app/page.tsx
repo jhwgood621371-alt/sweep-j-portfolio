@@ -5,6 +5,7 @@ import { Gallery } from '@/components/Gallery';
 import { Tour } from '@/components/Tour';
 import { Contact } from '@/components/Contact';
 import { SideNav } from '@/components/SideNav';
+import { CrystalDivider } from '@/components/CrystalDivider';
 
 export default function Home() {
   return (
@@ -14,8 +15,11 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <CrystalDivider />
         <Music />
+        <CrystalDivider />
         <Gallery />
+        <CrystalDivider />
         <Tour />
         <Contact />
       </main>

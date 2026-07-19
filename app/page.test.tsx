@@ -30,4 +30,9 @@ describe('Home page', () => {
     render(<Home />);
     expect(screen.getByTestId('grain-overlay')).toBeInTheDocument();
   });
+
+  it('renders three crystal dividers between About, Music, Gallery and Tour', () => {
+    render(<Home />);
+    expect(screen.getAllByTestId('crystal-divider')).toHaveLength(3);
+  });
 });
