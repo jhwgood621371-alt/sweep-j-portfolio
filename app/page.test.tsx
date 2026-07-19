@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import Home from './page';
+import { siteContent } from '@/data/site-content';
 
 vi.mock('@/lib/useReveal', () => ({
   useReveal: () => ({ ref: { current: null }, isVisible: true }),
@@ -34,5 +35,10 @@ describe('Home page', () => {
   it('renders three crystal dividers between About, Music, Gallery and Tour', () => {
     render(<Home />);
     expect(screen.getAllByTestId('crystal-divider')).toHaveLength(3);
+  });
+
+  it('renders the slogan slab between Hero and About', () => {
+    render(<Home />);
+    expect(screen.getByText(siteContent.slogan.lineOne)).toBeInTheDocument();
   });
 });

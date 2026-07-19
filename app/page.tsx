@@ -1,4 +1,5 @@
 import { Hero } from '@/components/Hero';
+import { SloganSlab } from '@/components/SloganSlab';
 import { About } from '@/components/About';
 import { Music } from '@/components/Music';
 import { Gallery } from '@/components/Gallery';
@@ -14,6 +15,7 @@ export default function Home() {
       <SideNav />
       <main>
         <Hero />
+        <SloganSlab />
         <About />
         <CrystalDivider />
         <Music />
