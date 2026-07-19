@@ -11,6 +11,25 @@ const WORDMARK_DELAY_MS = 1400;
 const HOLD_MS = 800;
 const TOTAL_MS = WORDMARK_DELAY_MS + HOLD_MS;
 
+// Safely read intro played flag, treating any storage error as "not played"
+function safeGetIntroPlayed(): boolean {
+  try {
+    return !!sessionStorage.getItem('introPlayed');
+  } catch {
+    // Fail safe: if storage is unavailable, skip intro
+    return false;
+  }
+}
+
+// Safely write intro played flag, silently swallowing any storage errors
+function safeSetIntroPlayed(): void {
+  try {
+    sessionStorage.setItem('introPlayed', '1');
+  } catch {
+    // Silently ignore storage errors; intro might replay but won't crash
+  }
+}
+
 interface SphereParticle {
   startX: number;
   startY: number;
@@ -38,7 +57,7 @@ export function IntroSequence() {
       setPhase('done');
       return;
     }
-    if (typeof window === 'undefined' || sessionStorage.getItem('introPlayed')) {
+    if (typeof window === 'undefined' || safeGetIntroPlayed()) {
       setPhase('done');
       return;
     }
@@ -49,7 +68,7 @@ export function IntroSequence() {
     if (phase !== 'playing') return;
 
     function finish() {
-      sessionStorage.setItem('introPlayed', '1');
+      safeSetIntroPlayed();
       setPhase('done');
     }
 
@@ -112,7 +131,7 @@ export function IntroSequence() {
   }, [phase]);
 
   function handleSkip() {
-    sessionStorage.setItem('introPlayed', '1');
+    safeSetIntroPlayed();
     setPhase('done');
   }
 
