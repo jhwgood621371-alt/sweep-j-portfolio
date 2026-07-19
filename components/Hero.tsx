@@ -8,6 +8,7 @@ import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 import { useScrambleReveal } from '@/lib/useScrambleReveal';
 import { siteContent } from '@/data/site-content';
 import { ParticleField } from './ParticleField';
+import { CometSweep } from './CometSweep';
 import { Reveal } from './Reveal';
 
 export function Hero() {
@@ -65,6 +66,7 @@ export function Hero() {
         <div className="hero-grain absolute inset-0" aria-hidden="true" />
       </div>
       <ParticleField />
+      <CometSweep />
       <Reveal className="relative z-10 flex h-full flex-col items-start justify-end px-8 pb-24">
         <motion.div
           className="flex flex-col gap-3"

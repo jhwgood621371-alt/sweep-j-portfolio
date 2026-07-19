@@ -35,4 +35,14 @@ describe('Hero', () => {
     render(<Hero />);
     expect(screen.getByTestId('particle-field')).toBeInTheDocument();
   });
+
+  it('renders a comet sweep transition on top of the hero', async () => {
+    vi.resetModules();
+    vi.doMock('@/lib/usePrefersReducedMotion', () => ({
+      usePrefersReducedMotion: () => false,
+    }));
+    const { Hero: HeroWithMotion } = await import('./Hero');
+    render(<HeroWithMotion />);
+    expect(screen.getByTestId('comet-sweep')).toBeInTheDocument();
+  });
 });
