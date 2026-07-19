@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 function TestComponent() {
@@ -36,6 +36,33 @@ describe('usePrefersReducedMotion', () => {
   it('returns true when the user prefers reduced motion', () => {
     window.matchMedia = mockMatchMedia(true);
     render(<TestComponent />);
+    expect(screen.getByTestId('target')).toHaveAttribute('data-reduced', 'true');
+  });
+
+  it('updates when the media query change event fires', () => {
+    let changeHandler: ((event: MediaQueryListEvent) => void) | undefined;
+    window.matchMedia = ((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: (_event: string, handler: (event: MediaQueryListEvent) => void) => {
+        if (_event === 'change') {
+          changeHandler = handler;
+        }
+      },
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })) as unknown as typeof window.matchMedia;
+
+    render(<TestComponent />);
+    expect(screen.getByTestId('target')).toHaveAttribute('data-reduced', 'false');
+
+    act(() => {
+      changeHandler?.({ matches: true } as MediaQueryListEvent);
+    });
+
     expect(screen.getByTestId('target')).toHaveAttribute('data-reduced', 'true');
   });
 });
