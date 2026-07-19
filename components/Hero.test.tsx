@@ -10,6 +10,10 @@ vi.mock('@/lib/useParallax', () => ({
   useParallax: () => 0,
 }));
 
+vi.mock('@/lib/usePrefersReducedMotion', () => ({
+  usePrefersReducedMotion: () => true,
+}));
+
 describe('Hero', () => {
   it('renders the DJ name and tagline from site content', () => {
     render(<Hero />);

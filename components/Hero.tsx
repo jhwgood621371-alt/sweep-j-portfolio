@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useParallax } from '@/lib/useParallax';
 import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
+import { useScrambleReveal } from '@/lib/useScrambleReveal';
 import { siteContent } from '@/data/site-content';
 import { ParticleField } from './ParticleField';
 import { Reveal } from './Reveal';
@@ -15,6 +16,7 @@ export function Hero() {
   const bgScale = 1 + Math.min(bgOffset, 220) / 1000;
   const textOpacity = Math.max(1 - textOffset / 260, 0);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const displayName = useScrambleReveal(siteContent.hero.name, !prefersReducedMotion);
 
   const sectionRef = useRef<HTMLElement>(null);
   const mouseX = useMotionValue(0);
@@ -80,7 +82,10 @@ export function Hero() {
             transition={{ duration: 1, ease: 'easeOut' }}
             className="text-5xl font-light tracking-[0.2em] text-ice md:text-7xl"
           >
-            {siteContent.hero.name}
+            <span aria-hidden="true" className="mr-3 text-ember">
+              ✦
+            </span>
+            {displayName}
           </motion.h1>
           <p className="text-sm uppercase tracking-[0.3em] text-platinum">
             {siteContent.hero.tagline}
