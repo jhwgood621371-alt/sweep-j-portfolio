@@ -60,4 +60,16 @@ describe('Tour with upcoming dates', () => {
     render(<Tour />);
     expect(screen.getByRole('heading', { name: '[ 04 ] Tour' })).toBeInTheDocument();
   });
+
+  it('renders a decorative glow blob behind the content', async () => {
+    const { Tour } = await import('./Tour');
+    render(<Tour />);
+    expect(screen.getByTestId('tour-blob')).toBeInTheDocument();
+  });
+
+  it('renders a bracket-frame overlay on each tour date row', async () => {
+    const { Tour } = await import('./Tour');
+    render(<Tour />);
+    expect(screen.getAllByTestId('bracket-frame')).toHaveLength(mockTour.length);
+  });
 });

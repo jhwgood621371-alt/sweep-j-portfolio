@@ -2,6 +2,7 @@
 
 import { useReveal } from '@/lib/useReveal';
 import { siteContent } from '@/data/site-content';
+import { BracketFrame } from './BracketFrame';
 import { Reveal } from './Reveal';
 
 function formatTourDate(isoDate: string): string {
@@ -18,8 +19,13 @@ export function Tour() {
   const { ref: dividerRef, isVisible: dividerVisible } = useReveal<HTMLDivElement>();
 
   return (
-    <section id="tour" className="bg-obsidian px-8 py-32">
-      <div className="mx-auto max-w-3xl">
+    <section id="tour" className="relative overflow-hidden bg-obsidian px-8 py-32">
+      <div
+        aria-hidden="true"
+        data-testid="tour-blob"
+        className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-gradient-to-br from-ember/10 via-platinum/10 to-transparent blur-3xl animate-blob-drift"
+      />
+      <div className="relative mx-auto max-w-3xl">
         <Reveal>
           <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">
             <span className="font-mono">[ 04 ]</span> Tour
@@ -40,8 +46,9 @@ export function Tour() {
               {dates.map((date) => (
                 <li
                   key={`${date.date}-${date.venue}`}
-                  className="flex items-center justify-between gap-4 px-2 py-6 transition-colors duration-300 hover:bg-ice/[0.03]"
+                  className="group relative flex items-center justify-between gap-4 px-2 py-6 transition-colors duration-300 hover:bg-ice/[0.03]"
                 >
+                  <BracketFrame />
                   <div className="flex flex-col gap-1">
                     <span className="text-xs uppercase tracking-[0.2em] text-platinum">
                       {formatTourDate(date.date)}
