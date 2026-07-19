@@ -10,8 +10,8 @@ export function CrystalDivider() {
       <Image
         src="/assets/icons/crystal-divider.png"
         alt=""
-        width={1000}
-        height={200}
+        width={1200}
+        height={509}
         className="h-8 w-auto max-w-[70vw] object-contain opacity-70"
       />
     </div>

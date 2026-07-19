@@ -22,7 +22,7 @@ export function About() {
           </p>
         </Reveal>
         <Reveal delayMs={150}>
-          <div className="relative border border-platinum/20 p-6">
+          <div className="group relative border border-platinum/20 p-6">
             <BracketFrame />
             <dl className="grid grid-cols-3 gap-6">
               {siteContent.about.stats.map((stat) => (

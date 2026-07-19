@@ -64,3 +64,13 @@ html {
 .animate-scroll-cue {
   animation: scroll-cue 2.4s ease-in-out infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob-drift {
+    animation: none;
+  }
+
+  .animate-scroll-cue {
+    animation: none;
+  }
+}
