@@ -625,15 +625,62 @@ git commit -m "Insert CrystalDivider between middle sections"
 
 **Files:**
 - Create: `lib/useSupportsHover.ts`
+- Test: `lib/useSupportsHover.test.tsx`
 - Modify: `components/Music.tsx`
 - Test: `components/Music.test.tsx`
 
 **Interfaces:**
 - Produces: `useSupportsHover(): boolean` — consumed by Task 9 (Gallery).
 
-No dedicated unit test for the hook itself: it is a thin `matchMedia` wrapper with no branching logic, matching the existing convention for `usePrefersReducedMotion` (also untested directly, only exercised through consuming components).
+This codebase has an established convention for testing thin `matchMedia`-based hooks directly: see `lib/usePrefersReducedMotion.test.tsx` — a small `TestComponent` renders the hook's return value into a `data-*` attribute, and the test swaps `window.matchMedia` before rendering. Follow that exact pattern for `useSupportsHover`.
 
-- [ ] **Step 1: Write the failing test**
+- [ ] **Step 1: Write the failing tests**
+
+Create `lib/useSupportsHover.test.tsx`:
+
+```tsx
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { useSupportsHover } from './useSupportsHover';
+
+function TestComponent() {
+  const supportsHover = useSupportsHover();
+  return <div data-testid="target" data-supports-hover={supportsHover} />;
+}
+
+function mockMatchMedia(matches: boolean) {
+  return ((query: string) => ({
+    matches,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}
+
+describe('useSupportsHover', () => {
+  const originalMatchMedia = window.matchMedia;
+
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+  });
+
+  it('returns true when the device supports hover', () => {
+    window.matchMedia = mockMatchMedia(true);
+    render(<TestComponent />);
+    expect(screen.getByTestId('target')).toHaveAttribute('data-supports-hover', 'true');
+  });
+
+  it('returns false when the device does not support hover', () => {
+    window.matchMedia = mockMatchMedia(false);
+    render(<TestComponent />);
+    expect(screen.getByTestId('target')).toHaveAttribute('data-supports-hover', 'false');
+  });
+});
+```
 
 Add to `components/Music.test.tsx` inside `describe('Music', ...)`:
 
@@ -644,7 +691,10 @@ Add to `components/Music.test.tsx` inside `describe('Music', ...)`:
   });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [ ] **Step 2: Run tests to verify they fail**
+
+Run: `npm test -- useSupportsHover.test.tsx`
+Expected: FAIL — cannot find module `./useSupportsHover`.
 
 Run: `npm test -- Music.test.tsx`
 Expected: FAIL — `Unable to find an element with the text: OPEN ↗`.
@@ -805,13 +855,16 @@ export function Music() {
 
 - [ ] **Step 4: Run test to verify it passes**
 
+Run: `npm test -- useSupportsHover.test.tsx`
+Expected: PASS (both tests).
+
 Run: `npm test -- Music.test.tsx`
 Expected: PASS (all tests).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/useSupportsHover.ts components/Music.tsx components/Music.test.tsx
+git add lib/useSupportsHover.ts lib/useSupportsHover.test.tsx components/Music.tsx components/Music.test.tsx
 git commit -m "Add cursor-tracked hover CTA pill to Music cards"
 ```
 
@@ -966,19 +1019,26 @@ git commit -m "Add cursor-tracked hover CTA pill to Gallery thumbnails"
 
 **Files:**
 - Create: `lib/useScrambleReveal.ts`
-- Test: `lib/useScrambleReveal.test.ts`
+- Test: `lib/useScrambleReveal.test.tsx`
 
 **Interfaces:**
 - Produces: `useScrambleReveal(target: string, active: boolean): string` — consumed by Task 11 (Hero).
 
+This codebase tests hooks with a small `TestComponent` rendered via `render`/`screen`/`act` from `@testing-library/react` (see `lib/useReveal.test.tsx`, `lib/usePrefersReducedMotion.test.tsx`) rather than `renderHook`. Follow that convention — hence the `.tsx` extension (the test file contains JSX).
+
 - [ ] **Step 1: Write the failing tests**
 
-Create `lib/useScrambleReveal.test.ts`:
+Create `lib/useScrambleReveal.test.tsx`:
 
-```ts
+```tsx
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import { useScrambleReveal } from './useScrambleReveal';
+
+function TestComponent({ target, active }: { target: string; active: boolean }) {
+  const display = useScrambleReveal(target, active);
+  return <div data-testid="target">{display}</div>;
+}
 
 describe('useScrambleReveal', () => {
   afterEach(() => {
@@ -986,37 +1046,37 @@ describe('useScrambleReveal', () => {
   });
 
   it('returns the target string immediately when inactive', () => {
-    const { result } = renderHook(() => useScrambleReveal('SWEEP J', false));
-    expect(result.current).toBe('SWEEP J');
+    render(<TestComponent target="SWEEP J" active={false} />);
+    expect(screen.getByTestId('target')).toHaveTextContent('SWEEP J');
   });
 
   it('resolves to the target string once the reveal completes', () => {
     vi.useFakeTimers();
-    const { result } = renderHook(() => useScrambleReveal('SWEEP J', true));
+    render(<TestComponent target="SWEEP J" active={true} />);
 
     act(() => {
       vi.advanceTimersByTime(60 * 'SWEEP J'.length + 200);
     });
 
-    expect(result.current).toBe('SWEEP J');
+    expect(screen.getByTestId('target')).toHaveTextContent('SWEEP J');
   });
 
   it('preserves spaces in the target string while scrambling', () => {
     vi.useFakeTimers();
-    const { result } = renderHook(() => useScrambleReveal('AB CD', true));
+    render(<TestComponent target="AB CD" active={true} />);
 
     act(() => {
       vi.advanceTimersByTime(10);
     });
 
-    expect(result.current[2]).toBe(' ');
+    expect(screen.getByTestId('target').textContent?.[2]).toBe(' ');
   });
 });
 ```
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `npm test -- useScrambleReveal.test.ts`
+Run: `npm test -- useScrambleReveal.test.tsx`
 Expected: FAIL — cannot find module `./useScrambleReveal`.
 
 - [ ] **Step 3: Implement**
@@ -1084,13 +1144,13 @@ export function useScrambleReveal(target: string, active: boolean): string {
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `npm test -- useScrambleReveal.test.ts`
+Run: `npm test -- useScrambleReveal.test.tsx`
 Expected: PASS (all 3 tests).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/useScrambleReveal.ts lib/useScrambleReveal.test.ts
+git add lib/useScrambleReveal.ts lib/useScrambleReveal.test.tsx
 git commit -m "Add useScrambleReveal hook"
 ```
 
