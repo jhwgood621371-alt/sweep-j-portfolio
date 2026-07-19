@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import Home from './page';
 import { siteContent } from '@/data/site-content';
@@ -16,6 +16,16 @@ vi.mock('@/lib/useActiveSection', () => ({
 }));
 
 describe('Home page', () => {
+  beforeEach(() => {
+    sessionStorage.setItem('introPlayed', '1');
+  });
+
+  it('renders the intro sequence overlay on a first-ever visit', () => {
+    sessionStorage.removeItem('introPlayed');
+    render(<Home />);
+    expect(screen.getByTestId('intro-sequence')).toBeInTheDocument();
+  });
+
   it('renders all six sections in the expected scroll order', () => {
     render(<Home />);
     const ids = Array.from(document.querySelectorAll('section')).map((el) => el.id);

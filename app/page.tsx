@@ -7,10 +7,12 @@ import { Tour } from '@/components/Tour';
 import { Contact } from '@/components/Contact';
 import { SideNav } from '@/components/SideNav';
 import { CrystalDivider } from '@/components/CrystalDivider';
+import { IntroSequence } from '@/components/IntroSequence';
 
 export default function Home() {
   return (
     <>
+      <IntroSequence />
       <div className="grain-overlay" aria-hidden="true" data-testid="grain-overlay" />
       <SideNav />
       <main>
