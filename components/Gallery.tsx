@@ -1,17 +1,31 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { siteContent } from '@/data/site-content';
+import { useSupportsHover } from '@/lib/useSupportsHover';
 import { BracketFrame } from './BracketFrame';
 import { Reveal } from './Reveal';
+
+const PILL_BASE =
+  'pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ice px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-obsidian transition-opacity duration-200';
 
 export function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const images = siteContent.gallery;
   const selectedImage = selectedIndex !== null ? images[selectedIndex] : null;
+  const supportsHover = useSupportsHover();
+
+  function handlePillMove(event: MouseEvent<HTMLButtonElement>) {
+    if (!supportsHover) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const pill = event.currentTarget.querySelector<HTMLElement>('[data-pill]');
+    if (!pill) return;
+    pill.style.left = `${event.clientX - bounds.left}px`;
+    pill.style.top = `${event.clientY - bounds.top}px`;
+  }
 
   const showPrevious = useCallback(() => {
     setSelectedIndex((current) =>
@@ -57,6 +71,7 @@ export function Gallery() {
                 type="button"
                 aria-label={`View image: ${image.alt}`}
                 onClick={() => setSelectedIndex(index)}
+                onMouseMove={handlePillMove}
                 className="group relative aspect-square w-full overflow-hidden bg-charcoal"
               >
                 <Image
@@ -71,6 +86,17 @@ export function Gallery() {
                   className="absolute left-2 top-2 font-mono text-[10px] text-platinum/70 transition-colors duration-300 group-hover:text-ember"
                 >
                   {`[${index + 1}]`}
+                </span>
+                <span
+                  aria-hidden="true"
+                  data-pill
+                  className={`${PILL_BASE} ${
+                    supportsHover
+                      ? 'left-1/2 top-1/2 opacity-0 group-hover:opacity-100'
+                      : 'bottom-10 left-1/2 top-auto opacity-100'
+                  }`}
+                >
+                  VIEW ↗
                 </span>
                 <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-obsidian/90 to-transparent px-3 py-2 text-left text-xs text-ice transition-transform duration-300 group-hover:translate-y-0">
                   {image.alt}

@@ -119,4 +119,9 @@ describe('Gallery', () => {
     fireEvent.click(nextButton);
     expect(document.activeElement).toBe(nextButton);
   });
+
+  it('renders a floating CTA pill on each thumbnail', () => {
+    render(<Gallery />);
+    expect(screen.getAllByText('VIEW ↗')).toHaveLength(siteContent.gallery.length);
+  });
 });
