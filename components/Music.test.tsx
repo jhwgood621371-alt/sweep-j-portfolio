@@ -68,4 +68,9 @@ describe('Music', () => {
     render(<Music />);
     expect(screen.getByTestId('music-blob')).toBeInTheDocument();
   });
+
+  it('renders a floating CTA pill on each platform card', () => {
+    render(<Music />);
+    expect(screen.getAllByText('OPEN ↗')).toHaveLength(3);
+  });
 });

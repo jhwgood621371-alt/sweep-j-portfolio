@@ -1,7 +1,9 @@
 'use client';
 
+import type { MouseEvent } from 'react';
 import Image from 'next/image';
 import { siteContent } from '@/data/site-content';
+import { useSupportsHover } from '@/lib/useSupportsHover';
 import { BracketFrame } from './BracketFrame';
 import { Reveal } from './Reveal';
 
@@ -26,6 +28,9 @@ const platforms = [
   },
 ] as const;
 
+const PILL_BASE =
+  'pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ice px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-obsidian transition-opacity duration-200';
+
 export function Music() {
   const { spotifyEmbedUrl, soundcloudUrl, youtubeUrl } = siteContent.music;
   const spotifyOpenUrl = spotifyEmbedUrl.replace('/embed/', '/');
@@ -34,6 +39,16 @@ export function Music() {
     soundcloud: soundcloudUrl,
     youtube: youtubeUrl,
   };
+  const supportsHover = useSupportsHover();
+
+  function handlePillMove(event: MouseEvent<HTMLAnchorElement>) {
+    if (!supportsHover) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const pill = event.currentTarget.querySelector<HTMLElement>('[data-pill]');
+    if (!pill) return;
+    pill.style.left = `${event.clientX - bounds.left}px`;
+    pill.style.top = `${event.clientY - bounds.top}px`;
+  }
 
   return (
     <section id="music" className="relative overflow-hidden bg-obsidian px-8 py-32">
@@ -67,6 +82,7 @@ export function Music() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={platform.cta}
+                onMouseMove={handlePillMove}
                 className="group relative flex flex-col items-center gap-4 border border-platinum/20 px-6 py-8 text-center transition-all duration-300 hover:scale-[1.02] hover:border-ember"
               >
                 <BracketFrame />
@@ -75,6 +91,17 @@ export function Music() {
                   className="absolute left-3 top-3 font-mono text-[10px] text-platinum/60 transition-colors duration-300 group-hover:text-ember"
                 >
                   {`[${index + 1}]`}
+                </span>
+                <span
+                  aria-hidden="true"
+                  data-pill
+                  className={`${PILL_BASE} ${
+                    supportsHover
+                      ? 'left-1/2 top-1/2 opacity-0 group-hover:opacity-100'
+                      : 'bottom-3 left-1/2 top-auto opacity-100'
+                  }`}
+                >
+                  OPEN ↗
                 </span>
                 <Image
                   src={platform.icon}
