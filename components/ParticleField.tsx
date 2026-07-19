@@ -71,6 +71,7 @@ export function ParticleField() {
     frameId = requestAnimationFrame(tick);
 
     function handleResize() {
+      if (!canvas) return;
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       canvas.width = width;
