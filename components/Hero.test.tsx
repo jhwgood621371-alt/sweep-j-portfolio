@@ -26,4 +26,9 @@ describe('Hero', () => {
     render(<Hero />);
     expect(screen.getByTestId('scroll-cue')).toBeInTheDocument();
   });
+
+  it('renders a particle field behind the hero content', () => {
+    render(<Hero />);
+    expect(screen.getByTestId('particle-field')).toBeInTheDocument();
+  });
 });
