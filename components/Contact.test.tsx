@@ -37,4 +37,9 @@ describe('Contact', () => {
       `mailto:${siteContent.contact.email}`
     );
   });
+
+  it('wraps the email link in a bracket-frame panel', () => {
+    render(<Contact />);
+    expect(screen.getByTestId('bracket-frame')).toBeInTheDocument();
+  });
 });

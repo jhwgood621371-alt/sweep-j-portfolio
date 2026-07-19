@@ -3,6 +3,7 @@
 import { useRef, type MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { siteContent } from '@/data/site-content';
+import { BracketFrame } from './BracketFrame';
 import { Reveal } from './Reveal';
 
 function useMagnetic(strength = 0.35) {
@@ -45,16 +46,19 @@ export function Contact() {
           </h2>
         </Reveal>
         <Reveal delayMs={150} className="flex flex-col items-start gap-6">
-          <motion.a
-            ref={magnetic.ref}
-            href={`mailto:${email}`}
-            onMouseMove={magnetic.handleMouseMove}
-            onMouseLeave={magnetic.handleMouseLeave}
-            style={{ x: magnetic.springX, y: magnetic.springY }}
-            className="text-2xl font-light text-ice underline decoration-platinum/40 underline-offset-8 transition-colors duration-300 hover:decoration-ember md:text-3xl"
-          >
-            {email}
-          </motion.a>
+          <div className="group relative border border-platinum/20 px-6 py-8 transition-colors duration-300 hover:border-ember">
+            <BracketFrame />
+            <motion.a
+              ref={magnetic.ref}
+              href={`mailto:${email}`}
+              onMouseMove={magnetic.handleMouseMove}
+              onMouseLeave={magnetic.handleMouseLeave}
+              style={{ x: magnetic.springX, y: magnetic.springY }}
+              className="text-2xl font-light text-ice underline decoration-platinum/40 underline-offset-8 transition-colors duration-300 hover:decoration-ember md:text-3xl"
+            >
+              {email}
+            </motion.a>
+          </div>
           <a
             href={instagramUrl}
             target="_blank"
