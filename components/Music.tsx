@@ -65,7 +65,10 @@ export function Music() {
                 className="group relative flex flex-col items-center gap-4 border border-platinum/20 px-6 py-8 text-center transition-all duration-300 hover:scale-[1.02] hover:border-ember"
               >
                 <BracketFrame />
-                <span className="absolute left-3 top-3 font-mono text-[10px] text-platinum/60 transition-colors duration-300 group-hover:text-ember">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-3 top-3 font-mono text-[10px] text-platinum/60 transition-colors duration-300 group-hover:text-ember"
+                >
                   {`[${index + 1}]`}
                 </span>
                 <Image
