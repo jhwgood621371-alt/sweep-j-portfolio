@@ -15,6 +15,10 @@ export interface SiteContent {
     name: string;
     tagline: string;
     photoSrc: string;
+    bgVideoSrc: string;
+    brandBlurb: string[];
+    whatIDo: string;
+    services: string[];
   };
   slogan: {
     lineOne: string;
@@ -35,6 +39,10 @@ export interface SiteContent {
     email: string;
     instagramUrl: string;
   };
+  footer: {
+    bookingCta: string;
+    statsLine: string;
+  };
 }
 
 export const siteContent: SiteContent = {
@@ -42,6 +50,21 @@ export const siteContent: SiteContent = {
     name: 'SWEEP J',
     tagline: 'Electronic / Selector',
     photoSrc: '/assets/profile.jpg',
+    bgVideoSrc: '/assets/hero-bg.mp4',
+    brandBlurb: [
+      'Sweep J is the name I',
+      'picked up in 2017 after',
+      'falling for EDM at',
+      'Ultra Music Festival',
+    ],
+    whatIDo: 'I produce and play tech house & trance sets built to move a room',
+    services: [
+      'DJ Sets (Tech House, Trance)',
+      'Original Production',
+      'Remixes & Edits',
+      'Festival & Club Bookings',
+      'Radio / Podcast Mixes',
+    ],
   },
   slogan: {
     lineOne: 'EVERYONE WANTS.',
@@ -70,5 +93,9 @@ export const siteContent: SiteContent = {
   contact: {
     email: 'sweepj.kr@gmail.com',
     instagramUrl: 'https://www.instagram.com/sweepj_/',
+  },
+  footer: {
+    bookingCta: 'Open for bookings, collabs or headline sets.',
+    statsLine: '9 years active • Tech House & Trance • Seoul-based',
   },
 };
