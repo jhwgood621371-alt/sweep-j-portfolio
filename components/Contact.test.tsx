@@ -28,4 +28,9 @@ describe('Contact', () => {
     render(<Contact />);
     expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument();
   });
+
+  it('renders the particle network background', () => {
+    render(<Contact />);
+    expect(screen.getByTestId('particle-network')).toBeInTheDocument();
+  });
 });
