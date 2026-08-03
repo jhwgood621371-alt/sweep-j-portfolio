@@ -30,4 +30,9 @@ describe('About', () => {
     render(<About />);
     expect(screen.getByRole('heading', { name: 'About' })).toBeInTheDocument();
   });
+
+  it('renders the particle network background', () => {
+    render(<About />);
+    expect(screen.getByTestId('particle-network')).toBeInTheDocument();
+  });
 });

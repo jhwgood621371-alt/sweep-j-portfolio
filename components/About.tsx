@@ -2,14 +2,16 @@
 
 import { siteContent } from '@/data/site-content';
 import { Reveal } from './Reveal';
+import { ParticleNetwork } from './ParticleNetwork';
 
 export function About() {
   return (
     <section
       id="about"
-      className="flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
+      className="relative flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-10">
+      <ParticleNetwork />
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col gap-10">
         <Reveal>
           <h2 className="font-pixel mb-3 text-base uppercase tracking-widest text-white/50">
             About
