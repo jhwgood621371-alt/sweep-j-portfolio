@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { siteContent } from '@/data/site-content';
 import { Reveal } from './Reveal';
+import { ParticleNetwork } from './ParticleNetwork';
 
 const platforms = [
   {
@@ -37,9 +38,10 @@ export function Music() {
   return (
     <section
       id="music"
-      className="flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
+      className="relative flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
     >
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
+      <ParticleNetwork />
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-8">
         <Reveal className="flex flex-col gap-8">
           <h2 className="font-pixel text-base uppercase tracking-widest text-white/50">Listen</h2>
           <div className="border border-white/10">

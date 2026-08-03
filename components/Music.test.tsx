@@ -51,4 +51,9 @@ describe('Music', () => {
     ).toBeInTheDocument();
     expect(screen.getByAltText('Crystal sound-spark icon representing YouTube')).toBeInTheDocument();
   });
+
+  it('renders the particle network background', () => {
+    render(<Music />);
+    expect(screen.getByTestId('particle-network')).toBeInTheDocument();
+  });
 });
