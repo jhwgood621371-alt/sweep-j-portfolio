@@ -30,6 +30,7 @@ export function MobileMenu({
         <button
           type="button"
           aria-label="Close menu"
+          tabIndex={open ? 0 : -1}
           onClick={onClose}
           className="p-2 text-white transition-opacity hover:opacity-70"
         >

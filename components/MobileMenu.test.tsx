@@ -28,4 +28,17 @@ describe('MobileMenu', () => {
       expect(within(nav).getByRole('button', { name: link.label })).toHaveAttribute('tabIndex', '0');
     }
   });
+
+  it('removes the Close button from the tab order when closed', () => {
+    render(<MobileMenu open={false} links={LINKS} onClose={vi.fn()} onNavigate={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Close menu', hidden: true })).toHaveAttribute(
+      'tabIndex',
+      '-1'
+    );
+  });
+
+  it('makes the Close button tabbable when open', () => {
+    render(<MobileMenu open={true} links={LINKS} onClose={vi.fn()} onNavigate={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute('tabIndex', '0');
+  });
 });
