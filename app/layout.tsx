@@ -22,7 +22,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable}`}>
-      <body className="bg-obsidian text-ice antialiased font-sans">{children}</body>
+      <head>
+        <link
+          href="https://db.onlinewebfonts.com/c/d08bafd725a4cfc309efb5a88e0b63a5?family=basis33"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="bg-black text-white antialiased font-sans">{children}</body>
     </html>
   );
 }
