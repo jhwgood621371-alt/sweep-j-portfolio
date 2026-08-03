@@ -7,6 +7,7 @@ Next.js 15 (app router) + TypeScript + Tailwind CSS v4 + Vitest/Testing Library.
 ```bash
 npm run dev          # dev server
 npm test             # vitest run (component tests live next to their source as *.test.tsx)
+npx vitest run components/Hero.test.tsx   # run a single test file
 npm run build        # production build
 npx tsc --noEmit     # typecheck
 ```
@@ -38,8 +39,13 @@ tiers, `red-500`/`red-400` accent. Fonts: Inter (default, via `next/font`) and
 a pixel font (`basis33`, loaded via `<link>` in `app/layout.tsx`) behind the
 `.font-pixel` class, used only for section labels, the hero name/tagline's
 second line, the brand blurb, and the two emphasized hero-headline words.
-There is no decorative-effects layer (no particles, comet sweep, glow blobs,
-bracket frames, grain overlay) — hover states are flat opacity/color
+`About`, `Music`, `Gallery`, `Tour`, and `Contact` each render a `ParticleNetwork`
+canvas background (`components/ParticleNetwork.tsx`) — drifting white/grey dots
+connected by faint lines, mouse-reactive, pausing off-screen via
+`IntersectionObserver`, collapsing to a single static frame under
+`usePrefersReducedMotion`. `Hero` keeps its video background instead. Beyond
+that one layer, there are no other decorative effects (no comet sweep, glow
+blobs, bracket frames, grain overlay) — hover states are flat opacity/color
 transitions only.
 
 ## Testing
