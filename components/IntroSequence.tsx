@@ -117,7 +117,7 @@ export function IntroSequence() {
 
         ctx!.beginPath();
         ctx!.arc(x, y, 1, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(230, 237, 240, ${0.3 + eased * 0.5})`;
+        ctx!.fillStyle = `rgba(255, 255, 255, ${0.3 + eased * 0.5})`;
         ctx!.fill();
       }
 
@@ -142,13 +142,13 @@ export function IntroSequence() {
           role="dialog"
           aria-label="Site intro"
           data-testid="intro-sequence"
-          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-obsidian"
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: 'easeInOut' }}
           onClick={handleSkip}
         >
-          <span className="absolute left-6 top-6 font-mono text-[10px] text-platinum/60">
+          <span className="absolute left-6 top-6 font-mono text-[10px] text-white/60">
             [ SYSTEM_READY ]
           </span>
           <button
@@ -158,14 +158,14 @@ export function IntroSequence() {
               event.stopPropagation();
               handleSkip();
             }}
-            className="absolute bottom-6 right-6 font-mono text-[10px] uppercase tracking-[0.2em] text-platinum/60 transition-colors duration-300 hover:text-ember"
+            className="absolute bottom-6 right-6 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 transition-colors duration-300 hover:text-red-400"
           >
             Skip
           </button>
           <canvas ref={canvasRef} aria-hidden="true" className="h-64 w-64" />
-          <div className="mt-4 flex flex-col items-center gap-1 font-mono text-xs uppercase tracking-[0.3em] text-ice">
+          <div className="mt-4 flex flex-col items-center gap-1 font-mono text-xs uppercase tracking-[0.3em] text-white">
             <span>/ SWEEP J</span>
-            <span className="text-platinum/60">Initializing —</span>
+            <span className="text-white/60">Initializing —</span>
           </div>
         </motion.div>
       )}
