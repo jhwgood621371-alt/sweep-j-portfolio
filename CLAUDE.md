@@ -35,13 +35,15 @@ falls back to a static poster image when `usePrefersReducedMotion()` is true.
 ## Design system
 
 Flat black/white: `bg-black`, `text-white` + `white/90|80|60|50` for muted
-tiers, `red-500`/`red-400` accent. Fonts: Inter (default, via `next/font`) and
-a pixel font (`basis33`, loaded via `<link>` in `app/layout.tsx`) behind the
-`.font-pixel` class, used only for section labels, the hero name/tagline's
-second line, the brand blurb, and the two emphasized hero-headline words.
+tiers, `violet-500`/`indigo-400` accent (blue-to-violet neon, replacing the
+earlier red). Fonts: Inter (default, via `next/font`) and a pixel font
+(`basis33`, loaded via `<link>` in `app/layout.tsx`) behind the `.font-pixel`
+class, used only for section labels, the hero name/tagline's second line, the
+brand blurb, and the two emphasized hero-headline words.
 `About`, `Music`, `Gallery`, `Tour`, and `Contact` each render a `ParticleNetwork`
-canvas background (`components/ParticleNetwork.tsx`) — drifting white/grey dots
-connected by faint lines, mouse-reactive, pausing off-screen via
+canvas background (`components/ParticleNetwork.tsx`) — drifting square pixel
+dots in an indigo-to-violet gradient with a neon glow, connected by
+color-blended faint lines, mouse-reactive, pausing off-screen via
 `IntersectionObserver`, collapsing to a single static frame under
 `usePrefersReducedMotion`. `Hero` keeps its video background instead. Beyond
 that one layer, there are no other decorative effects (no comet sweep, glow
