@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { siteContent } from '@/data/site-content';
 import { Reveal } from './Reveal';
+import { ParticleNetwork } from './ParticleNetwork';
 
 export function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -44,9 +45,10 @@ export function Gallery() {
   return (
     <section
       id="gallery"
-      className="flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
+      className="relative flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
     >
-      <div className="mx-auto w-full max-w-5xl">
+      <ParticleNetwork />
+      <div className="relative z-10 mx-auto w-full max-w-5xl">
         <Reveal>
           <h2 className="font-pixel mb-10 text-base uppercase tracking-widest text-white/50">
             Gallery

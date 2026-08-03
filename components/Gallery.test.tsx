@@ -108,4 +108,9 @@ describe('Gallery', () => {
     fireEvent.click(nextButton);
     expect(document.activeElement).toBe(nextButton);
   });
+
+  it('renders the particle network background', () => {
+    render(<Gallery />);
+    expect(screen.getByTestId('particle-network')).toBeInTheDocument();
+  });
 });
