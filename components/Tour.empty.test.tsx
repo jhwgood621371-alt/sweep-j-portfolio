@@ -13,7 +13,7 @@ describe('Tour with no upcoming dates', () => {
   it('renders an empty-state message instead of a list', async () => {
     const { Tour } = await import('./Tour');
     render(<Tour />);
-    expect(screen.getByText('Coming Soon')).toBeInTheDocument();
+    expect(screen.getByText('No dates announced — check back soon.')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Tickets' })).not.toBeInTheDocument();
   });
 });

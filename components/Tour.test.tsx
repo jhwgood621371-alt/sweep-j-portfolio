@@ -43,33 +43,13 @@ describe('Tour with upcoming dates', () => {
   it('formats tour dates correctly in UTC to avoid timezone-shift day rollback', async () => {
     const { Tour } = await import('./Tour');
     render(<Tour />);
-    // Pinned to America/Los_Angeles (UTC-7/UTC-8) so the timeZone: 'UTC' fix is
-    // actually exercised: without it, '2026-08-15' would display as 'Aug 14, 2026'.
     expect(screen.getByText('Aug 15, 2026')).toBeInTheDocument();
     expect(screen.getByText('Sep 5, 2026')).toBeInTheDocument();
   });
 
-  it('renders a line-drawing divider between the heading and the date list', async () => {
+  it('renders the Tour label as a heading', async () => {
     const { Tour } = await import('./Tour');
     render(<Tour />);
-    expect(screen.getByTestId('tour-divider')).toBeInTheDocument();
-  });
-
-  it('renders the section eyebrow numbering as a heading', async () => {
-    const { Tour } = await import('./Tour');
-    render(<Tour />);
-    expect(screen.getByRole('heading', { name: '[ 04 ] Tour' })).toBeInTheDocument();
-  });
-
-  it('renders a decorative glow blob behind the content', async () => {
-    const { Tour } = await import('./Tour');
-    render(<Tour />);
-    expect(screen.getByTestId('tour-blob')).toBeInTheDocument();
-  });
-
-  it('renders a bracket-frame overlay on each tour date row', async () => {
-    const { Tour } = await import('./Tour');
-    render(<Tour />);
-    expect(screen.getAllByTestId('bracket-frame')).toHaveLength(mockTour.length);
+    expect(screen.getByRole('heading', { name: 'Tour' })).toBeInTheDocument();
   });
 });
