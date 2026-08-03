@@ -2,6 +2,7 @@
 
 import { siteContent } from '@/data/site-content';
 import { Reveal } from './Reveal';
+import { ParticleNetwork } from './ParticleNetwork';
 
 function formatTourDate(isoDate: string): string {
   return new Date(isoDate).toLocaleDateString('en-US', {
@@ -18,9 +19,10 @@ export function Tour() {
   return (
     <section
       id="tour"
-      className="flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
+      className="relative flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
     >
-      <div className="mx-auto w-full max-w-3xl">
+      <ParticleNetwork />
+      <div className="relative z-10 mx-auto w-full max-w-3xl">
         <Reveal>
           <h2 className="font-pixel mb-10 text-base uppercase tracking-widest text-white/50">
             Tour

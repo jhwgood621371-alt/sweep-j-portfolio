@@ -52,4 +52,10 @@ describe('Tour with upcoming dates', () => {
     render(<Tour />);
     expect(screen.getByRole('heading', { name: 'Tour' })).toBeInTheDocument();
   });
+
+  it('renders the particle network background', async () => {
+    const { Tour } = await import('./Tour');
+    render(<Tour />);
+    expect(screen.getByTestId('particle-network')).toBeInTheDocument();
+  });
 });
