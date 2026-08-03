@@ -44,6 +44,7 @@ export function Nav() {
         <button
           type="button"
           aria-label="Open menu"
+          aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
           className="p-2 text-white transition-opacity hover:opacity-70 md:hidden"
         >

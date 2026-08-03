@@ -15,6 +15,16 @@ describe('Hero', () => {
     expect(source).toHaveAttribute('src', siteContent.hero.bgVideoSrc);
   });
 
+  it('autoplays, loops, and mutes the background video when motion is not reduced', () => {
+    render(<Hero />);
+    const video = document.querySelector('video') as HTMLVideoElement;
+    expect(video).toHaveAttribute('autoplay');
+    expect(video).toHaveAttribute('loop');
+    // React sets `muted` as a DOM property rather than an HTML attribute
+    // (it special-cases it, similarly to `value`), so assert the property.
+    expect(video.muted).toBe(true);
+  });
+
   it('renders the name split across SWEEP and J', () => {
     render(<Hero />);
     expect(screen.getByText('SWEEP')).toBeInTheDocument();

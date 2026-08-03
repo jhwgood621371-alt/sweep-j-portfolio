@@ -2,16 +2,17 @@
 
 import { Play } from 'lucide-react';
 import { siteContent } from '@/data/site-content';
+import { usePrefersReducedMotion } from '@/lib/usePrefersReducedMotion';
 
 export function Hero() {
   const { hero, about, footer, contact, music } = siteContent;
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
     <section id="hero" className="relative h-screen w-full overflow-hidden bg-black text-white">
       <video
-        autoPlay
+        {...(prefersReducedMotion ? {} : { autoPlay: true, loop: true })}
         muted
-        loop
         playsInline
         poster={hero.photoSrc}
         className="absolute inset-0 h-full w-full object-cover lg:scale-[1.2]"

@@ -47,6 +47,14 @@ describe('Nav', () => {
     expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
   });
 
+  it('reflects the mobile menu open state via aria-expanded on the hamburger button', () => {
+    render(<Nav />);
+    const hamburger = screen.getByLabelText('Open menu');
+    expect(hamburger).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(hamburger);
+    expect(hamburger).toHaveAttribute('aria-expanded', 'true');
+  });
+
   it('closes the mobile menu and scrolls when a mobile link is clicked', () => {
     render(<Nav />);
     fireEvent.click(screen.getByLabelText('Open menu'));

@@ -20,6 +20,7 @@ export function MobileMenu({
 }) {
   return (
     <div
+      aria-hidden={!open}
       className={`fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
       }`}
@@ -40,6 +41,7 @@ export function MobileMenu({
           <button
             key={link.id}
             type="button"
+            tabIndex={open ? 0 : -1}
             onClick={() => {
               onNavigate(link.id);
               onClose();
