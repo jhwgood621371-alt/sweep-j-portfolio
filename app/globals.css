@@ -11,4 +11,77 @@ html {
 
 .font-pixel {
   font-family: 'basis33', monospace;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.pixel-asset {
+  image-rendering: pixelated;
+}
+
+:root {
+  --pixel-notch-step: 3px;
+  --pixel-notch-border: 3px;
+}
+
+.pixel-notch {
+  position: relative;
+  z-index: 0;
+  clip-path: polygon(
+    calc(2 * var(--pixel-notch-step)) 0,
+    calc(100% - 2 * var(--pixel-notch-step)) 0,
+    calc(100% - var(--pixel-notch-step)) 0,
+    calc(100% - var(--pixel-notch-step)) var(--pixel-notch-step),
+    100% var(--pixel-notch-step),
+    100% calc(2 * var(--pixel-notch-step)),
+    100% calc(100% - 2 * var(--pixel-notch-step)),
+    100% calc(100% - var(--pixel-notch-step)),
+    calc(100% - var(--pixel-notch-step)) calc(100% - var(--pixel-notch-step)),
+    calc(100% - var(--pixel-notch-step)) 100%,
+    calc(100% - 2 * var(--pixel-notch-step)) 100%,
+    calc(2 * var(--pixel-notch-step)) 100%,
+    var(--pixel-notch-step) 100%,
+    var(--pixel-notch-step) calc(100% - var(--pixel-notch-step)),
+    0 calc(100% - var(--pixel-notch-step)),
+    0 calc(100% - 2 * var(--pixel-notch-step)),
+    0 calc(2 * var(--pixel-notch-step)),
+    0 var(--pixel-notch-step),
+    var(--pixel-notch-step) var(--pixel-notch-step),
+    var(--pixel-notch-step) 0
+  );
+}
+
+.pixel-notch::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--pixel-notch-border));
+  z-index: -1;
+  background: var(--pixel-notch-color, rgba(255, 255, 255, 0.2));
+  clip-path: polygon(
+    calc(2 * var(--pixel-notch-step)) 0,
+    calc(100% - 2 * var(--pixel-notch-step)) 0,
+    calc(100% - var(--pixel-notch-step)) 0,
+    calc(100% - var(--pixel-notch-step)) var(--pixel-notch-step),
+    100% var(--pixel-notch-step),
+    100% calc(2 * var(--pixel-notch-step)),
+    100% calc(100% - 2 * var(--pixel-notch-step)),
+    100% calc(100% - var(--pixel-notch-step)),
+    calc(100% - var(--pixel-notch-step)) calc(100% - var(--pixel-notch-step)),
+    calc(100% - var(--pixel-notch-step)) 100%,
+    calc(100% - 2 * var(--pixel-notch-step)) 100%,
+    calc(2 * var(--pixel-notch-step)) 100%,
+    var(--pixel-notch-step) 100%,
+    var(--pixel-notch-step) calc(100% - var(--pixel-notch-step)),
+    0 calc(100% - var(--pixel-notch-step)),
+    0 calc(100% - 2 * var(--pixel-notch-step)),
+    0 calc(2 * var(--pixel-notch-step)),
+    0 var(--pixel-notch-step),
+    var(--pixel-notch-step) var(--pixel-notch-step),
+    var(--pixel-notch-step) 0
+  );
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
 }
