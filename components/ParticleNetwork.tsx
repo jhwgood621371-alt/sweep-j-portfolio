@@ -39,7 +39,7 @@ function createParticles(width: number, height: number): Particle[] {
   });
 }
 
-export function ParticleNetwork(): JSX.Element {
+export function ParticleNetwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -142,15 +142,15 @@ export function ParticleNetwork(): JSX.Element {
     frameId = requestAnimationFrame(tick);
 
     function handleResize() {
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = width;
-      canvas.height = height;
+      width = canvas!.clientWidth;
+      height = canvas!.clientHeight;
+      canvas!.width = width;
+      canvas!.height = height;
     }
     window.addEventListener('resize', handleResize);
 
     function handleMouseMove(event: MouseEvent) {
-      const rect = canvas.getBoundingClientRect();
+      const rect = canvas!.getBoundingClientRect();
       mouse.x = event.clientX - rect.left;
       mouse.y = event.clientY - rect.top;
     }
