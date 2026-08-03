@@ -21,46 +21,6 @@ export function Hero() {
       </video>
 
       <div className="relative z-10 flex h-full flex-col px-5 pt-24 sm:px-6 md:px-10 lg:px-14">
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4 lg:gap-8">
-          <div>
-            <h2 className="text-lg leading-tight tracking-wide md:text-xl">
-              <span className="block font-normal">SWEEP</span>
-              <span className="font-pixel block text-2xl md:text-3xl">J</span>
-            </h2>
-            <p aria-hidden="true" className="mt-3 text-[10px] text-white/50">
-              *
-            </p>
-            <p className="font-pixel mt-1 whitespace-pre-line text-xs leading-relaxed text-white/60">
-              {hero.brandBlurb.join('\n')}
-            </p>
-          </div>
-
-          <div className="text-right lg:text-left">
-            <h2 className="text-lg leading-tight tracking-wide md:text-xl">
-              <span className="block font-normal">ELECTRONIC</span>
-              <span className="font-pixel block text-2xl md:text-3xl">SELECTOR</span>
-            </h2>
-          </div>
-
-          <div>
-            <h3 className="font-pixel mb-3 text-base uppercase tracking-widest text-white/50">
-              What I Do
-            </h3>
-            <p className="max-w-[220px] text-sm leading-relaxed text-white/90">{hero.whatIDo}</p>
-          </div>
-
-          <div className="text-right lg:text-left">
-            <h3 className="font-pixel mb-3 text-base uppercase tracking-widest text-white/50">
-              Services
-            </h3>
-            <ul className="space-y-0.5 text-sm leading-relaxed text-white/90">
-              {hero.services.map((service) => (
-                <li key={service}>{service}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
         <div className="flex-1" />
 
         <div className="pb-4">

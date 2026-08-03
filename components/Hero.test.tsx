@@ -25,27 +25,6 @@ describe('Hero', () => {
     expect(video.muted).toBe(true);
   });
 
-  it('renders the name split across SWEEP and J', () => {
-    render(<Hero />);
-    expect(screen.getByText('SWEEP')).toBeInTheDocument();
-    expect(screen.getByText('J')).toBeInTheDocument();
-  });
-
-  it('renders the brand blurb', () => {
-    render(<Hero />);
-    expect(screen.getByText(/Sweep J is the name I/)).toBeInTheDocument();
-  });
-
-  it('renders the What I Do and Services content', () => {
-    render(<Hero />);
-    expect(screen.getByText('What I Do')).toBeInTheDocument();
-    expect(screen.getByText(siteContent.hero.whatIDo)).toBeInTheDocument();
-    expect(screen.getByText('Services')).toBeInTheDocument();
-    for (const service of siteContent.hero.services) {
-      expect(screen.getByText(service)).toBeInTheDocument();
-    }
-  });
-
   it('renders the hero headline with its emphasized words', () => {
     render(<Hero />);
     expect(screen.getByText('WANTS')).toBeInTheDocument();
