@@ -1,31 +1,16 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { siteContent } from '@/data/site-content';
-import { useSupportsHover } from '@/lib/useSupportsHover';
-import { BracketFrame } from './BracketFrame';
 import { Reveal } from './Reveal';
-
-const PILL_BASE =
-  'pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ice px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-obsidian transition-opacity duration-200';
 
 export function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const images = siteContent.gallery;
   const selectedImage = selectedIndex !== null ? images[selectedIndex] : null;
-  const supportsHover = useSupportsHover();
-
-  function handlePillMove(event: MouseEvent<HTMLButtonElement>) {
-    if (!supportsHover) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const pill = event.currentTarget.querySelector<HTMLElement>('[data-pill]');
-    if (!pill) return;
-    pill.style.left = `${event.clientX - bounds.left}px`;
-    pill.style.top = `${event.clientY - bounds.top}px`;
-  }
 
   const showPrevious = useCallback(() => {
     setSelectedIndex((current) =>
@@ -57,11 +42,14 @@ export function Gallery() {
   }, [selectedIndex !== null, showPrevious, showNext]);
 
   return (
-    <section id="gallery" className="bg-obsidian px-8 py-32">
-      <div className="mx-auto max-w-5xl">
+    <section
+      id="gallery"
+      className="flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
+    >
+      <div className="mx-auto w-full max-w-5xl">
         <Reveal>
-          <h2 className="mb-10 text-sm uppercase tracking-[0.3em] text-platinum">
-            <span className="font-mono">[ 03 ]</span> Gallery
+          <h2 className="font-pixel mb-10 text-base uppercase tracking-widest text-white/50">
+            Gallery
           </h2>
         </Reveal>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -71,36 +59,14 @@ export function Gallery() {
                 type="button"
                 aria-label={`View image: ${image.alt}`}
                 onClick={() => setSelectedIndex(index)}
-                onMouseMove={handlePillMove}
-                className="group relative aspect-square w-full overflow-hidden bg-charcoal"
+                className="group relative aspect-square w-full overflow-hidden bg-white/5"
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                 />
-                <BracketFrame />
-                <span
-                  aria-hidden="true"
-                  className="absolute left-2 top-2 font-mono text-[10px] text-platinum/70 transition-colors duration-300 group-hover:text-ember"
-                >
-                  {`[${index + 1}]`}
-                </span>
-                <span
-                  aria-hidden="true"
-                  data-pill
-                  className={`${PILL_BASE} ${
-                    supportsHover
-                      ? 'left-1/2 top-1/2 opacity-0 group-hover:opacity-100'
-                      : 'bottom-10 left-1/2 top-auto opacity-100'
-                  }`}
-                >
-                  VIEW ↗
-                </span>
-                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-obsidian/90 to-transparent px-3 py-2 text-left text-xs text-ice transition-transform duration-300 group-hover:translate-y-0">
-                  {image.alt}
-                </span>
               </button>
             </Reveal>
           ))}
@@ -118,7 +84,7 @@ export function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/95 p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-8"
             onClick={() => setSelectedIndex(null)}
           >
             <button
@@ -129,7 +95,7 @@ export function Gallery() {
                 event.stopPropagation();
                 setSelectedIndex(null);
               }}
-              className="absolute right-8 top-8 text-ice"
+              className="absolute right-8 top-8 text-white transition-opacity hover:opacity-70"
             >
               Close
             </button>
@@ -140,7 +106,7 @@ export function Gallery() {
                 event.stopPropagation();
                 showPrevious();
               }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 px-3 py-6 text-2xl text-ice/70 transition-colors duration-300 hover:text-ember md:left-8"
+              className="absolute left-4 top-1/2 -translate-y-1/2 px-3 py-6 text-2xl text-white/70 transition-opacity hover:opacity-70 md:left-8"
             >
               ‹
             </button>
@@ -151,7 +117,7 @@ export function Gallery() {
                 event.stopPropagation();
                 showNext();
               }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 px-3 py-6 text-2xl text-ice/70 transition-colors duration-300 hover:text-ember md:right-8"
+              className="absolute right-4 top-1/2 -translate-y-1/2 px-3 py-6 text-2xl text-white/70 transition-opacity hover:opacity-70 md:right-8"
             >
               ›
             </button>

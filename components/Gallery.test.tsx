@@ -59,20 +59,9 @@ describe('Gallery', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('renders the section eyebrow numbering', () => {
+  it('renders the Gallery label as a heading', () => {
     render(<Gallery />);
-    expect(screen.getByRole('heading', { name: '[ 03 ] Gallery' })).toBeInTheDocument();
-  });
-
-  it('renders a bracket-frame corner overlay on each thumbnail', () => {
-    render(<Gallery />);
-    expect(screen.getAllByTestId('bracket-frame')).toHaveLength(siteContent.gallery.length);
-  });
-
-  it('renders a numbered HUD tag on each thumbnail', () => {
-    render(<Gallery />);
-    expect(screen.getByText('[1]')).toBeInTheDocument();
-    expect(screen.getByText(`[${siteContent.gallery.length}]`)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Gallery' })).toBeInTheDocument();
   });
 
   it('shows the next image when the Next button is clicked', () => {
@@ -118,10 +107,5 @@ describe('Gallery', () => {
     nextButton.focus();
     fireEvent.click(nextButton);
     expect(document.activeElement).toBe(nextButton);
-  });
-
-  it('renders a floating CTA pill on each thumbnail', () => {
-    render(<Gallery />);
-    expect(screen.getAllByText('VIEW ↗')).toHaveLength(siteContent.gallery.length);
   });
 });
