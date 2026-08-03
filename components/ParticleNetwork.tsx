@@ -11,6 +11,17 @@ const MOUSE_FORCE = 0.02;
 const MAX_SPEED = 0.6;
 const SPRING_FACTOR = 0.03;
 
+const COLOR_A = { r: 99, g: 102, b: 241 }; // indigo-500
+const COLOR_B = { r: 139, g: 92, b: 246 }; // violet-500
+
+function lerpColor(t: number) {
+  return {
+    r: Math.round(COLOR_A.r + (COLOR_B.r - COLOR_A.r) * t),
+    g: Math.round(COLOR_A.g + (COLOR_B.g - COLOR_A.g) * t),
+    b: Math.round(COLOR_A.b + (COLOR_B.b - COLOR_A.b) * t),
+  };
+}
+
 interface Particle {
   x: number;
   y: number;
@@ -18,8 +29,9 @@ interface Particle {
   vy: number;
   baseVx: number;
   baseVy: number;
-  radius: number;
+  size: number;
   opacity: number;
+  t: number;
 }
 
 function createParticles(width: number, height: number): Particle[] {
@@ -33,8 +45,9 @@ function createParticles(width: number, height: number): Particle[] {
       vy: baseVy,
       baseVx,
       baseVy,
-      radius: Math.random() * 0.8 + 0.6,
+      size: Math.random() * 1.5 + 1.5,
       opacity: Math.random() * 0.4 + 0.15,
+      t: Math.random(),
     };
   });
 }
@@ -69,10 +82,11 @@ export function ParticleNetwork() {
           const distance = Math.sqrt(dx * dx + dy * dy);
           if (distance < CONNECT_DISTANCE) {
             const lineOpacity = (1 - distance / CONNECT_DISTANCE) * MAX_LINE_OPACITY;
+            const { r, g, b: blue } = lerpColor((a.t + b.t) / 2);
             ctx!.beginPath();
             ctx!.moveTo(a.x, a.y);
             ctx!.lineTo(b.x, b.y);
-            ctx!.strokeStyle = `rgba(230, 237, 240, ${lineOpacity})`;
+            ctx!.strokeStyle = `rgba(${r}, ${g}, ${blue}, ${lineOpacity})`;
             ctx!.lineWidth = 1;
             ctx!.stroke();
           }
@@ -80,11 +94,18 @@ export function ParticleNetwork() {
       }
 
       for (const particle of particles) {
-        ctx!.beginPath();
-        ctx!.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(230, 237, 240, ${particle.opacity})`;
-        ctx!.fill();
+        const { r, g, b } = lerpColor(particle.t);
+        ctx!.shadowBlur = 4;
+        ctx!.shadowColor = `rgba(${r}, ${g}, ${b}, ${particle.opacity})`;
+        ctx!.fillStyle = `rgba(${r}, ${g}, ${b}, ${particle.opacity})`;
+        ctx!.fillRect(
+          particle.x - particle.size / 2,
+          particle.y - particle.size / 2,
+          particle.size,
+          particle.size
+        );
       }
+      ctx!.shadowBlur = 0;
     }
 
     if (prefersReducedMotion) {
