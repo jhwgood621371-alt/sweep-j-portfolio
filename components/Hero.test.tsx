@@ -1,48 +1,72 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Hero } from './Hero';
-
-vi.mock('@/lib/useReveal', () => ({
-  useReveal: () => ({ ref: { current: null }, isVisible: true }),
-}));
-
-vi.mock('@/lib/useParallax', () => ({
-  useParallax: () => 0,
-}));
-
-vi.mock('@/lib/usePrefersReducedMotion', () => ({
-  usePrefersReducedMotion: () => true,
-}));
+import { siteContent } from '@/data/site-content';
 
 describe('Hero', () => {
-  it('renders the DJ name and tagline from site content', () => {
-    render(<Hero />);
-    expect(screen.getByRole('heading', { name: 'SWEEP J' })).toBeInTheDocument();
-    expect(screen.getByText('Electronic / Selector')).toBeInTheDocument();
-  });
-
   it('renders the hero section with id="hero" for anchor navigation', () => {
     render(<Hero />);
     expect(document.getElementById('hero')).toBeInTheDocument();
   });
 
-  it('renders a scroll cue indicator', () => {
+  it('renders the background video with the configured source', () => {
     render(<Hero />);
-    expect(screen.getByTestId('scroll-cue')).toBeInTheDocument();
+    const source = document.querySelector('video source');
+    expect(source).toHaveAttribute('src', siteContent.hero.bgVideoSrc);
   });
 
-  it('renders a particle field behind the hero content', () => {
+  it('renders the name split across SWEEP and J', () => {
     render(<Hero />);
-    expect(screen.getByTestId('particle-field')).toBeInTheDocument();
+    expect(screen.getByText('SWEEP')).toBeInTheDocument();
+    expect(screen.getByText('J')).toBeInTheDocument();
   });
 
-  it('renders a comet sweep transition on top of the hero', async () => {
-    vi.resetModules();
-    vi.doMock('@/lib/usePrefersReducedMotion', () => ({
-      usePrefersReducedMotion: () => false,
-    }));
-    const { Hero: HeroWithMotion } = await import('./Hero');
-    render(<HeroWithMotion />);
-    expect(screen.getByTestId('comet-sweep')).toBeInTheDocument();
+  it('renders the brand blurb', () => {
+    render(<Hero />);
+    expect(screen.getByText(/Sweep J is the name I/)).toBeInTheDocument();
+  });
+
+  it('renders the What I Do and Services content', () => {
+    render(<Hero />);
+    expect(screen.getByText('What I Do')).toBeInTheDocument();
+    expect(screen.getByText(siteContent.hero.whatIDo)).toBeInTheDocument();
+    expect(screen.getByText('Services')).toBeInTheDocument();
+    for (const service of siteContent.hero.services) {
+      expect(screen.getByText(service)).toBeInTheDocument();
+    }
+  });
+
+  it('renders the hero headline with its emphasized words', () => {
+    render(<Hero />);
+    expect(screen.getByText('WANTS')).toBeInTheDocument();
+    expect(screen.getByText('MOVES')).toBeInTheDocument();
+  });
+
+  it('renders a PLAY SET button linking to the YouTube channel', () => {
+    render(<Hero />);
+    expect(screen.getByRole('link', { name: /PLAY SET/ })).toHaveAttribute(
+      'href',
+      siteContent.music.youtubeUrl
+    );
+  });
+
+  it('renders a stat chip for every About stat', () => {
+    render(<Hero />);
+    for (const stat of siteContent.about.stats) {
+      expect(screen.getByText(stat.value)).toBeInTheDocument();
+    }
+  });
+
+  it('renders the Get in touch link pointing at Instagram', () => {
+    render(<Hero />);
+    expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+      'href',
+      siteContent.contact.instagramUrl
+    );
+  });
+
+  it('renders the footer stats line', () => {
+    render(<Hero />);
+    expect(screen.getByText(siteContent.footer.statsLine)).toBeInTheDocument();
   });
 });
