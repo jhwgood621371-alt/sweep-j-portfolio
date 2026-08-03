@@ -1,23 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import Home from './page';
-import { siteContent } from '@/data/site-content';
 
 vi.mock('@/lib/useReveal', () => ({
   useReveal: () => ({ ref: { current: null }, isVisible: true }),
 }));
 
-vi.mock('@/lib/useParallax', () => ({
-  useParallax: () => 0,
-}));
-
-vi.mock('@/lib/useActiveSection', () => ({
-  useActiveSection: () => 'hero',
-}));
-
 describe('Home page', () => {
   beforeEach(() => {
     sessionStorage.setItem('introPlayed', '1');
+    Element.prototype.scrollIntoView = vi.fn();
   });
 
   it('renders the intro sequence overlay on a first-ever visit', () => {
@@ -32,23 +24,10 @@ describe('Home page', () => {
     expect(ids).toEqual(['hero', 'about', 'music', 'gallery', 'tour', 'contact']);
   });
 
-  it('renders the side navigation alongside the sections', () => {
+  it('renders the fixed top navigation with the wordmark and section links', () => {
     render(<Home />);
-    expect(document.querySelector('nav[aria-label="Section navigation"]')).toBeInTheDocument();
-  });
-
-  it('renders a fixed grain overlay above the page content', () => {
-    render(<Home />);
-    expect(screen.getByTestId('grain-overlay')).toBeInTheDocument();
-  });
-
-  it('renders three crystal dividers between About, Music, Gallery and Tour', () => {
-    render(<Home />);
-    expect(screen.getAllByTestId('crystal-divider')).toHaveLength(3);
-  });
-
-  it('renders the slogan slab between Hero and About', () => {
-    render(<Home />);
-    expect(screen.getByText(siteContent.slogan.lineOne)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'SWEEP J' })).toBeInTheDocument();
+    const desktopNav = screen.getByRole('navigation', { name: 'Primary' });
+    expect(within(desktopNav).getByRole('button', { name: 'ABOUT' })).toBeInTheDocument();
   });
 });
