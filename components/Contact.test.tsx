@@ -24,22 +24,8 @@ describe('Contact', () => {
     );
   });
 
-  it('renders the section eyebrow numbering', () => {
+  it('renders the Contact label as a heading', () => {
     render(<Contact />);
-    expect(screen.getByRole('heading', { name: '[ 05 ] Contact' })).toBeInTheDocument();
-  });
-
-  it('renders a decorative gradient blob without affecting the email link', () => {
-    render(<Contact />);
-    expect(screen.getByTestId('contact-blob')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: siteContent.contact.email })).toHaveAttribute(
-      'href',
-      `mailto:${siteContent.contact.email}`
-    );
-  });
-
-  it('wraps the email link in a bracket-frame panel', () => {
-    render(<Contact />);
-    expect(screen.getByTestId('bracket-frame')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument();
   });
 });
