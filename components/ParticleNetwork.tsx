@@ -175,7 +175,7 @@ export function ParticleNetwork(): JSX.Element {
       ref={canvasRef}
       aria-hidden="true"
       data-testid="particle-network"
-      className="absolute inset-0"
+      className="absolute inset-0 pointer-events-none"
     />
   );
 }
