@@ -158,7 +158,7 @@ export function IntroSequence() {
               event.stopPropagation();
               handleSkip();
             }}
-            className="absolute bottom-6 right-6 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 transition-colors duration-300 hover:text-red-400"
+            className="absolute bottom-6 right-6 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 transition-colors duration-300 hover:text-indigo-400"
           >
             Skip
           </button>

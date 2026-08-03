@@ -76,7 +76,7 @@ export function Hero() {
                 href={contact.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="text-red-500 transition-colors hover:text-red-400"
+                className="text-violet-500 transition-colors hover:text-indigo-400"
               >
                 Get in touch
               </a>

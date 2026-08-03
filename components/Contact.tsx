@@ -20,7 +20,7 @@ export function Contact() {
         <Reveal delayMs={150} className="flex flex-col items-start gap-6">
           <a
             href={`mailto:${email}`}
-            className="text-2xl font-light text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-red-500 md:text-3xl"
+            className="text-2xl font-light text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-violet-500 md:text-3xl"
           >
             {email}
           </a>
@@ -28,7 +28,7 @@ export function Contact() {
             href={instagramUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-xs uppercase tracking-widest text-white/60 transition-colors hover:text-red-500"
+            className="text-xs uppercase tracking-widest text-white/60 transition-colors hover:text-violet-500"
           >
             Instagram
           </a>
