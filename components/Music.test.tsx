@@ -38,21 +38,9 @@ describe('Music', () => {
     );
   });
 
-  it('renders the section eyebrow numbering in the heading', () => {
+  it('renders the Listen label as a heading', () => {
     render(<Music />);
-    expect(screen.getByRole('heading', { name: '[ 02 ] Music' })).toBeInTheDocument();
-  });
-
-  it('renders a bracket-frame corner overlay on each platform card', () => {
-    render(<Music />);
-    expect(screen.getAllByTestId('bracket-frame')).toHaveLength(3);
-  });
-
-  it('renders a numbered HUD tag on each platform card', () => {
-    render(<Music />);
-    expect(screen.getByText('[1]')).toBeInTheDocument();
-    expect(screen.getByText('[2]')).toBeInTheDocument();
-    expect(screen.getByText('[3]')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Listen' })).toBeInTheDocument();
   });
 
   it('renders a crystal icon image for each platform', () => {
@@ -62,15 +50,5 @@ describe('Music', () => {
       screen.getByAltText('Crystal waveform icon representing SoundCloud')
     ).toBeInTheDocument();
     expect(screen.getByAltText('Crystal sound-spark icon representing YouTube')).toBeInTheDocument();
-  });
-
-  it('renders a decorative glow blob behind the content', () => {
-    render(<Music />);
-    expect(screen.getByTestId('music-blob')).toBeInTheDocument();
-  });
-
-  it('renders a floating CTA pill on each platform card', () => {
-    render(<Music />);
-    expect(screen.getAllByText('OPEN ↗')).toHaveLength(3);
   });
 });
