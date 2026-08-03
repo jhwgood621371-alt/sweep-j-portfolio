@@ -48,11 +48,10 @@ screen.
 6. **Logo**: Plain "SWEEP J" wordmark text (Inter, tracking-wide), no SVG mark. No new
    icon asset needed.
 7. **Background video**: Full-bleed `<video autoPlay muted loop playsInline>` in Hero
-   only, `object-cover lg:scale-[1.2]`, no dark overlay. **Source file is pending** —
-   user will supply a file/path. Until then, wire the `<video>` element with a src
-   pointing at `/assets/hero-bg.mp4` (documented as a TODO) with `poster={siteContent
-   .hero.photoSrc}` as fallback so the layout is correct and just needs the asset
-   dropped in. Other five sections keep a solid black background (no video).
+   only, `object-cover lg:scale-[1.2]`, no dark overlay. Source file: user-provided
+   `KakaoTalk_20260803_104824397.mp4`, copied into `public/assets/hero-bg.mp4`. `muted`
+   is required on the element regardless (autoplay policy + explicit user request for
+   no sound). Other five sections keep a solid black background (no video).
 
 ## Hero Content (replaces "Adam Roberts" content 1:1 in the same slots)
 
@@ -141,7 +140,5 @@ implementation-plan scope, not a follow-up.
 
 ## Open Items (blocking full polish, not blocking implementation start)
 
-1. Background video file/URL — user to supply; ships with a documented placeholder
-   path in the meantime.
-2. Real footer stat numbers (shows played / years touring / releases) — user said
+1. Real footer stat numbers (shows played / years touring / releases) — user said
    "rough for now, will edit later"; ships with the non-numeric placeholder line above.
