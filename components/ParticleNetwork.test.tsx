@@ -12,5 +12,7 @@ describe('ParticleNetwork', () => {
     const canvas = screen.getByTestId('particle-network');
     expect(canvas.tagName).toBe('CANVAS');
     expect(canvas).toHaveAttribute('aria-hidden', 'true');
+    expect(canvas.className).toContain('h-full');
+    expect(canvas.className).toContain('w-full');
   });
 });

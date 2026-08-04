@@ -196,7 +196,7 @@ export function ParticleNetwork() {
       ref={canvasRef}
       aria-hidden="true"
       data-testid="particle-network"
-      className="absolute inset-0 pointer-events-none"
+      className="absolute inset-0 h-full w-full pointer-events-none"
     />
   );
 }
