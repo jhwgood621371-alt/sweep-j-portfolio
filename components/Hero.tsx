@@ -30,7 +30,7 @@ export function Hero() {
               style={{ lineHeight: 0.72 }}
             >
               EVERYONE{' '}
-              <span className="font-pixel inline-block text-[1.25em] font-normal leading-none align-baseline">
+              <span className="font-pixel flicker-text inline-block text-[1.25em] font-normal leading-none align-baseline">
                 WANTS
               </span>
               <br />
@@ -38,7 +38,7 @@ export function Hero() {
               <br />
               A SOUND THAT
               <br />
-              <span className="font-pixel inline-block text-[1.25em] font-normal leading-none align-baseline">
+              <span className="font-pixel flicker-text inline-block text-[1.25em] font-normal leading-none align-baseline">
                 MOVES
               </span>{' '}
               THE ROOM

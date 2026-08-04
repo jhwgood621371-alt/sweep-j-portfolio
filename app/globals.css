@@ -99,3 +99,32 @@ html {
     transparent 3px
   );
 }
+
+@keyframes pixel-flicker {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+  97% {
+    opacity: 0.85;
+    text-shadow:
+      -1px 0 rgba(139, 92, 246, 0.8),
+      1px 0 rgba(99, 102, 241, 0.8);
+  }
+  98% {
+    opacity: 1;
+    text-shadow: none;
+  }
+}
+
+.flicker-text {
+  animation: pixel-flicker 6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker-text {
+    animation: none;
+  }
+}

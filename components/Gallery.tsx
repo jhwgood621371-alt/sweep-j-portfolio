@@ -50,7 +50,7 @@ export function Gallery() {
       <ParticleNetwork />
       <div className="relative z-10 mx-auto w-full max-w-5xl">
         <Reveal>
-          <h2 className="font-pixel mb-10 text-base uppercase tracking-widest text-white/50">
+          <h2 className="font-pixel flicker-text mb-10 text-base uppercase tracking-widest text-white/50">
             Gallery
           </h2>
         </Reveal>

@@ -24,7 +24,7 @@ export function Tour() {
       <ParticleNetwork />
       <div className="relative z-10 mx-auto w-full max-w-3xl">
         <Reveal>
-          <h2 className="font-pixel mb-10 text-base uppercase tracking-widest text-white/50">
+          <h2 className="font-pixel flicker-text mb-10 text-base uppercase tracking-widest text-white/50">
             Tour
           </h2>
         </Reveal>

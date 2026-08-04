@@ -13,7 +13,7 @@ export function About() {
       <ParticleNetwork />
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col gap-10">
         <Reveal>
-          <h2 className="font-pixel mb-3 text-base uppercase tracking-widest text-white/50">
+          <h2 className="font-pixel flicker-text mb-3 text-base uppercase tracking-widest text-white/50">
             About
           </h2>
           <p className="text-lg leading-relaxed text-white/90 md:text-xl">

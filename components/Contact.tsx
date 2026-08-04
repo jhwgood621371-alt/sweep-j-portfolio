@@ -15,7 +15,7 @@ export function Contact() {
       <ParticleNetwork />
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-start gap-6">
         <Reveal>
-          <h2 className="font-pixel text-base uppercase tracking-widest text-white/50">Contact</h2>
+          <h2 className="font-pixel flicker-text text-base uppercase tracking-widest text-white/50">Contact</h2>
         </Reveal>
         <Reveal delayMs={150} className="flex flex-col items-start gap-6">
           <a

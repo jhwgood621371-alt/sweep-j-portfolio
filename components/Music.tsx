@@ -43,7 +43,7 @@ export function Music() {
       <ParticleNetwork />
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-8">
         <Reveal className="flex flex-col gap-8">
-          <h2 className="font-pixel text-base uppercase tracking-widest text-white/50">Listen</h2>
+          <h2 className="font-pixel flicker-text text-base uppercase tracking-widest text-white/50">Listen</h2>
           <div className="border border-white/10">
             <iframe
               title="Spotify player"
