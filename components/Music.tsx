@@ -9,20 +9,20 @@ const platforms = [
   {
     key: 'spotify',
     cta: 'Open on Spotify',
-    icon: '/assets/icons/crystal-spotify.png',
-    iconAlt: 'Crystal play-arrow icon representing Spotify',
+    icon: '/assets/icons/pixel-spotify.png',
+    iconAlt: 'Pixel play-arrow icon representing Spotify',
   },
   {
     key: 'soundcloud',
     cta: 'Listen on SoundCloud',
-    icon: '/assets/icons/crystal-soundcloud.png',
-    iconAlt: 'Crystal waveform icon representing SoundCloud',
+    icon: '/assets/icons/pixel-soundcloud.png',
+    iconAlt: 'Pixel waveform icon representing SoundCloud',
   },
   {
     key: 'youtube',
     cta: 'Watch on YouTube',
-    icon: '/assets/icons/crystal-youtube.png',
-    iconAlt: 'Crystal sound-spark icon representing YouTube',
+    icon: '/assets/icons/pixel-youtube.png',
+    iconAlt: 'Pixel sound-spark icon representing YouTube',
   },
 ] as const;
 
@@ -44,7 +44,7 @@ export function Music() {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-8">
         <Reveal className="flex flex-col gap-8">
           <h2 className="font-pixel flicker-text text-base uppercase tracking-widest text-white/50">Listen</h2>
-          <div className="border border-white/10">
+          <div className="pixel-notch [--pixel-notch-color:rgba(255,255,255,0.1)] bg-black p-3 sm:p-4">
             <iframe
               title="Spotify player"
               src={spotifyEmbedUrl}
@@ -64,16 +64,18 @@ export function Music() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={platform.cta}
-                className="flex flex-col items-center gap-4 border border-white/20 px-6 py-8 text-center transition-colors hover:border-white/50"
+                className="pixel-notch [--pixel-notch-color:rgba(255,255,255,0.2)] flex flex-col items-center gap-4 bg-black px-6 py-8 text-center transition-colors hover:[--pixel-notch-color:rgba(255,255,255,0.5)]"
               >
                 <Image
                   src={platform.icon}
                   alt={platform.iconAlt}
                   width={64}
                   height={64}
-                  className="h-16 w-16 object-contain"
+                  className="pixel-asset h-16 w-16 object-contain"
                 />
-                <span className="text-xs uppercase tracking-widest text-white">{platform.cta}</span>
+                <span className="font-pixel text-xs uppercase tracking-widest text-white">
+                  {platform.cta}
+                </span>
               </a>
             ))}
           </div>

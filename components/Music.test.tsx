@@ -43,13 +43,13 @@ describe('Music', () => {
     expect(screen.getByRole('heading', { name: 'Listen' })).toBeInTheDocument();
   });
 
-  it('renders a crystal icon image for each platform', () => {
+  it('renders a pixel icon image for each platform', () => {
     render(<Music />);
-    expect(screen.getByAltText('Crystal play-arrow icon representing Spotify')).toBeInTheDocument();
+    expect(screen.getByAltText('Pixel play-arrow icon representing Spotify')).toBeInTheDocument();
     expect(
-      screen.getByAltText('Crystal waveform icon representing SoundCloud')
+      screen.getByAltText('Pixel waveform icon representing SoundCloud')
     ).toBeInTheDocument();
-    expect(screen.getByAltText('Crystal sound-spark icon representing YouTube')).toBeInTheDocument();
+    expect(screen.getByAltText('Pixel sound-spark icon representing YouTube')).toBeInTheDocument();
   });
 
   it('renders the particle network background', () => {
