@@ -26,7 +26,7 @@ export function MobileMenu({
       }`}
     >
       <div className="flex items-center justify-between px-6 py-6">
-        <span className="text-sm font-semibold tracking-wide text-white">SWEEP J</span>
+        <span className="font-pixel text-sm font-semibold tracking-wide text-white">SWEEP J</span>
         <button
           type="button"
           aria-label="Close menu"
@@ -48,7 +48,7 @@ export function MobileMenu({
               onClose();
             }}
             style={{ transitionDelay: open ? `${100 + i * 60}ms` : '0ms' }}
-            className={`text-2xl tracking-widest text-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`font-pixel text-2xl tracking-widest text-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
             }`}
           >

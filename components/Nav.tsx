@@ -25,7 +25,7 @@ export function Nav() {
         <button
           type="button"
           onClick={() => scrollToSection('hero')}
-          className="text-sm font-semibold tracking-wide text-white transition-opacity hover:opacity-70"
+          className="font-pixel text-sm font-semibold tracking-wide text-white transition-opacity hover:opacity-70"
         >
           SWEEP J
         </button>
@@ -35,7 +35,7 @@ export function Nav() {
               key={link.id}
               type="button"
               onClick={() => scrollToSection(link.id)}
-              className="text-sm tracking-wide text-white transition-opacity hover:opacity-70"
+              className="font-pixel text-sm tracking-wide text-white transition-opacity hover:opacity-70"
             >
               {link.label}
             </button>
