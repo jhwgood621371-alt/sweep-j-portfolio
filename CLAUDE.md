@@ -38,17 +38,28 @@ Flat black/white: `bg-black`, `text-white` + `white/90|80|60|50` for muted
 tiers, `violet-500`/`indigo-400` accent (blue-to-violet neon, replacing the
 earlier red). Fonts: Inter (default, via `next/font`) and a pixel font
 (`basis33`, loaded via `<link>` in `app/layout.tsx`) behind the `.font-pixel`
-class, used only for section labels, the hero name/tagline's second line, the
-brand blurb, and the two emphasized hero-headline words.
+class, used for section labels, the hero name/tagline's second line, the
+brand blurb, the two emphasized hero-headline words, `Nav`/`MobileMenu` links,
+and button/card labels. Buttons and cards use the `.pixel-notch` clip-path
+(`app/globals.css`) — a stepped/staircase corner cut, not a plain rectangle —
+in place of the old flat `border` style; it drives the Hero PLAY SET button,
+stat chips, Music platform cards and Spotify embed wrapper, Gallery
+thumbnails, and Tour rows/Tickets button. A persistent `.scanline-overlay`
+(fixed, full-viewport, `app/layout.tsx`) draws faint horizontal scanlines
+over the whole site, and section `h2` labels plus the Hero `WANTS`/`MOVES`
+words carry `.flicker-text`, a subtle `pixel-flicker` keyframe animation
+(brief opacity dip + violet/indigo chromatic-aberration text-shadow every
+~6s) that's disabled under `prefers-reduced-motion`.
 `About`, `Music`, `Gallery`, `Tour`, and `Contact` each render a `ParticleNetwork`
 canvas background (`components/ParticleNetwork.tsx`) — drifting square pixel
 dots in an indigo-to-violet gradient with a neon glow, connected by
 color-blended faint lines, mouse-reactive, pausing off-screen via
 `IntersectionObserver`, collapsing to a single static frame under
 `usePrefersReducedMotion`. `Hero` keeps its video background instead. Beyond
-that one layer, there are no other decorative effects (no comet sweep, glow
-blobs, bracket frames, grain overlay) — hover states are flat opacity/color
-transitions only.
+that layer plus the pixel-notch frames, scanlines, and heading flicker above,
+there are no other decorative effects (no comet sweep, glow blobs, bracket
+frames, grain overlay) — hover states are flat opacity/color transitions
+only.
 
 ## Testing
 
