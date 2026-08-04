@@ -61,7 +61,7 @@ export function Gallery() {
                 type="button"
                 aria-label={`View image: ${image.alt}`}
                 onClick={() => setSelectedIndex(index)}
-                className="group relative aspect-square w-full overflow-hidden bg-white/5"
+                className="group relative pixel-notch [--pixel-notch-color:rgba(255,255,255,0.2)] aspect-square w-full overflow-hidden bg-white/5"
               >
                 <Image
                   src={image.src}
