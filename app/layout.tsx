@@ -28,7 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="bg-black text-white antialiased font-sans">{children}</body>
+      <body className="bg-black text-white antialiased font-sans">
+        <div className="scanline-overlay" aria-hidden="true" />
+        {children}
+      </body>
     </html>
   );
 }
