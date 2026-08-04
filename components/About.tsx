@@ -25,7 +25,7 @@ export function About() {
             {siteContent.about.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="flex items-center gap-2 bg-[#0B0B0B] px-3 py-2 sm:px-4"
+                className="pixel-notch [--pixel-notch-color:rgba(255,255,255,0.15)] flex items-center gap-2 bg-[#0B0B0B] px-3 py-2 sm:px-4"
               >
                 <dt className="text-xs uppercase tracking-widest text-white/50">{stat.label}</dt>
                 <dd className="text-sm font-bold text-white sm:text-base">{stat.value}</dd>
