@@ -74,7 +74,7 @@ export const siteContent: SiteContent = {
     bio: 'While in high school, Sweep J happened to watch the Ultra Music Festival on YouTube and fell in love with the charm of EDM. After studying music composition, he began producing EDM and started his DJ career in 2017. He has collaborated with numerous Korean artists in the Electro House genre and gained significant attention in the domestic market with his track "One Two."',
     stats: [
       { label: 'Years Active', value: '9 Years' },
-      { label: 'Genre', value: 'Tech House, Trance' },
+      { label: 'Genre', value: 'Tech House, Trance, Melodic Techno' },
       { label: 'Based In', value: 'Seoul' },
     ],
   },
