@@ -23,10 +23,14 @@ footer text. Never hardcode user-facing copy elsewhere; add a field to
 
 `app/page.tsx` renders, in order: `IntroSequence` (first-visit boot animation,
 gated on `sessionStorage.introPlayed`) → `Nav` (fixed top bar + fullscreen
-mobile menu) → six full-viewport (`h-screen`) slide sections in `<main>`:
-`Hero`, `About`, `Music`, `Gallery`, `Tour`, `Contact`. Each section keeps a
-stable `id` (`hero`/`about`/...) that `Nav`'s links scroll to via
-`scrollIntoView`.
+mobile menu) → six sections in `<main>`: `Hero` (`h-screen`), then a
+`Marquee` genre band (words in `siteContent.marquee`), then `About`, `Music`,
+`Gallery`, `Tour`, `Contact` (each `min-h-screen`, since their editorial
+layouts can exceed one viewport). Each section keeps a stable `id`
+(`hero`/`about`/...) that `Nav`'s links scroll to via `scrollIntoView`.
+Non-hero sections open with `SectionHeader` (giant outlined index `01`–`05`
++ large `h2`; only the title is inside the `h2`, so tests can query
+`heading { name: 'About' }`). `Contact` also holds the site footer.
 
 `Hero` has a full-bleed muted looping background video
 (`public/assets/hero-bg.mp4`, path in `siteContent.hero.bgVideoSrc`) that
@@ -73,4 +77,5 @@ the same visible text.
 ## Deployment
 
 Pushing to `master` auto-deploys via Vercel — no separate deploy step. Live at
-sweep-j-portfolio.vercel.app.
+sweepj.vercel.app (renamed from sweep-j-portfolio.vercel.app, which now
+redirects).

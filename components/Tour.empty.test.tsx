@@ -6,7 +6,12 @@ vi.mock('@/lib/useReveal', () => ({
 }));
 
 vi.mock('@/data/site-content', () => ({
-  siteContent: { tour: [] },
+  siteContent: {
+    tour: [],
+    tourEmpty: { status: 'Bookings Open', cta: 'Book a set' },
+    footer: { bookingCta: 'Open for bookings.' },
+    contact: { email: 'test@example.com' },
+  },
 }));
 
 describe('Tour with no upcoming dates', () => {
@@ -15,6 +20,12 @@ describe('Tour with no upcoming dates', () => {
     render(<Tour />);
     expect(screen.getByText('No dates announced — check back soon.')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Tickets' })).not.toBeInTheDocument();
+  });
+
+  it('offers a booking CTA that mails the contact address', async () => {
+    const { Tour } = await import('./Tour');
+    render(<Tour />);
+    expect(screen.getByRole('link', { name: 'Book a set' })).toHaveAttribute('href', 'mailto:test@example.com');
   });
 
   it('renders the particle network background', async () => {

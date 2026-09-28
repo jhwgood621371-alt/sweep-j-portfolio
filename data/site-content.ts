@@ -33,9 +33,16 @@ export interface SiteContent {
     soundcloudUrl: string;
     youtubeUrl: string;
   };
+  /** Words cycling in the giant marquee band between Hero and About. */
+  marquee: string[];
   gallery: GalleryImage[];
   tour: TourDate[];
+  tourEmpty: {
+    status: string;
+    cta: string;
+  };
   contact: {
+    headline: string;
     email: string;
     instagramUrl: string;
   };
@@ -83,6 +90,7 @@ export const siteContent: SiteContent = {
     soundcloudUrl: 'https://soundcloud.com/sweepj',
     youtubeUrl: 'https://www.youtube.com/@SweepJ',
   },
+  marquee: ['Tech House', 'Trance', 'Melodic Techno', 'Seoul', 'Since 2017'],
   gallery: [
     { src: '/assets/gallery-1.jpg', alt: 'Sweep J performing live at a club show' },
     { src: '/assets/gallery-2.jpg', alt: 'Sweep J behind the decks during a set' },
@@ -90,7 +98,12 @@ export const siteContent: SiteContent = {
     { src: '/assets/gallery-4.jpg', alt: 'Sweep J portrait in the booth' },
   ],
   tour: [],
+  tourEmpty: {
+    status: 'Bookings Open',
+    cta: 'Book a set',
+  },
   contact: {
+    headline: "Let's move the room",
     email: 'sweepj.kr@gmail.com',
     instagramUrl: 'https://www.instagram.com/sweepj_/',
   },

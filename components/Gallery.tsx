@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { siteContent } from '@/data/site-content';
 import { Reveal } from './Reveal';
 import { ParticleNetwork } from './ParticleNetwork';
+import { SectionHeader } from './SectionHeader';
 
 export function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -45,30 +46,41 @@ export function Gallery() {
   return (
     <section
       id="gallery"
-      className="relative flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
+      className="relative flex min-h-screen w-full flex-col justify-center bg-black px-5 py-28 text-white sm:px-6 md:px-10 lg:px-14"
     >
       <ParticleNetwork />
-      <div className="relative z-10 mx-auto w-full max-w-5xl">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
         <Reveal>
-          <h2 className="font-pixel flicker-text mb-10 text-base uppercase tracking-widest text-white/50">
-            Gallery
-          </h2>
+          <SectionHeader index="03" title="Gallery" />
         </Reveal>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {/* Bento layout: the first shot is the 2x2 hero tile, the second spans two columns. */}
+        <div className="grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[240px] md:grid-cols-4 md:gap-4">
           {images.map((image, index) => (
-            <Reveal key={image.src} scale delayMs={index * 80}>
+            <Reveal
+              key={image.src}
+              scale
+              delayMs={index * 80}
+              className={index === 0 ? 'col-span-2 row-span-2' : index === 1 ? 'col-span-2' : ''}
+            >
               <button
                 type="button"
                 aria-label={`View image: ${image.alt}`}
                 onClick={() => setSelectedIndex(index)}
-                className="group relative pixel-notch [--pixel-notch-color:rgba(255,255,255,0.2)] aspect-square w-full overflow-hidden bg-white/5"
+                className="group relative pixel-notch [--pixel-notch-color:rgba(255,255,255,0.2)] h-full w-full overflow-hidden bg-white/5 hover:[--pixel-notch-color:rgba(139,92,246,0.7)]"
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
-                  className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                  sizes={index === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'}
+                  className="object-cover opacity-85 transition-[opacity,transform] duration-500 group-hover:scale-105 group-hover:opacity-100"
                 />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/90 to-transparent p-4 pt-12 text-left font-pixel text-xs uppercase tracking-widest text-white opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                >
+                  <span className="text-violet-400">{String(index + 1).padStart(2, '0')}</span> {image.alt}
+                </span>
               </button>
             </Reveal>
           ))}

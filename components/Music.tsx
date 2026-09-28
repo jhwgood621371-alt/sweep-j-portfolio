@@ -1,9 +1,11 @@
 'use client';
 
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { siteContent } from '@/data/site-content';
 import { Reveal } from './Reveal';
 import { ParticleNetwork } from './ParticleNetwork';
+import { SectionHeader } from './SectionHeader';
 
 const platforms = [
   {
@@ -38,46 +40,57 @@ export function Music() {
   return (
     <section
       id="music"
-      className="relative flex h-screen w-full flex-col justify-center bg-black px-5 pt-24 text-white sm:px-6 md:px-10 lg:px-14"
+      className="relative flex min-h-screen w-full flex-col justify-center bg-black px-5 py-28 text-white sm:px-6 md:px-10 lg:px-14"
     >
       <ParticleNetwork />
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-8">
-        <Reveal className="flex flex-col gap-8">
-          <h2 className="font-pixel flicker-text text-base uppercase tracking-widest text-white/50">Listen</h2>
-          <div className="pixel-notch [--pixel-notch-color:rgba(255,255,255,0.1)] bg-black p-3 sm:p-4">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <Reveal>
+            <SectionHeader index="02" title="Listen" />
+            <p className="max-w-md text-lg leading-relaxed text-white/80 md:text-xl">{siteContent.hero.whatIDo}</p>
+          </Reveal>
+          <Reveal delayMs={150}>
+            <ul className="mt-10 flex flex-col gap-3">
+              {platforms.map((platform) => (
+                <li key={platform.key}>
+                  <a
+                    href={hrefByKey[platform.key]}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={platform.cta}
+                    className="group pixel-notch [--pixel-notch-color:rgba(255,255,255,0.15)] flex items-center gap-5 bg-[#0B0B0B] px-5 py-4 transition-colors hover:bg-violet-500/10 hover:[--pixel-notch-color:rgba(139,92,246,0.7)]"
+                  >
+                    <Image
+                      src={platform.icon}
+                      alt={platform.iconAlt}
+                      width={40}
+                      height={40}
+                      className="pixel-asset h-10 w-10 object-contain"
+                    />
+                    <span className="font-pixel text-sm uppercase tracking-widest text-white">{platform.cta}</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      size={20}
+                      className="ml-auto text-white/40 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-400"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+
+        <Reveal delayMs={100}>
+          <div className="pixel-notch [--pixel-notch-color:rgba(139,92,246,0.4)] bg-black p-3 shadow-[0_0_80px_-24px_rgba(139,92,246,0.7)] sm:p-4">
             <iframe
               title="Spotify player"
               src={spotifyEmbedUrl}
               width="100%"
-              height="352"
+              height="452"
               style={{ border: 0 }}
               loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             />
-          </div>
-        </Reveal>
-        <Reveal delayMs={150}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {platforms.map((platform) => (
-              <a
-                key={platform.key}
-                href={hrefByKey[platform.key]}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={platform.cta}
-                className="pixel-notch [--pixel-notch-color:rgba(255,255,255,0.2)] flex flex-col items-center gap-4 bg-black px-6 py-8 text-center transition-colors hover:[--pixel-notch-color:rgba(255,255,255,0.5)]"
-              >
-                <Image
-                  src={platform.icon}
-                  alt={platform.iconAlt}
-                  width={64}
-                  height={64}
-                  className="pixel-asset h-16 w-16 object-contain"
-                />
-                <span className="font-pixel text-xs uppercase tracking-widest text-white">
-                  {platform.cta}
-                </span>
-              </a>
-            ))}
           </div>
         </Reveal>
       </div>

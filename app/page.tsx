@@ -6,6 +6,7 @@ import { Tour } from '@/components/Tour';
 import { Contact } from '@/components/Contact';
 import { Nav } from '@/components/Nav';
 import { IntroSequence } from '@/components/IntroSequence';
+import { Marquee } from '@/components/Marquee';
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Marquee />
         <About />
         <Music />
         <Gallery />

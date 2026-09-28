@@ -128,3 +128,25 @@ html {
     animation: none;
   }
 }
+
+/* Outlined display text (section index numbers, alternate marquee words). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(139, 92, 246, 0.95);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
