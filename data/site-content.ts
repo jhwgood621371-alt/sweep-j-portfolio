@@ -50,6 +50,11 @@ export interface SiteContent {
     bookingCta: string;
     statsLine: string;
   };
+  /** Link-in-bio page at /links (Instagram bio target). */
+  links: {
+    instagramCta: string;
+    siteCta: string;
+  };
 }
 
 export const siteContent: SiteContent = {
@@ -110,5 +115,9 @@ export const siteContent: SiteContent = {
   footer: {
     bookingCta: 'Open for bookings, collabs or headline sets.',
     statsLine: '9 years active • Tech House & Trance • Seoul-based',
+  },
+  links: {
+    instagramCta: 'Follow on Instagram',
+    siteCta: 'Full site',
   },
 };
