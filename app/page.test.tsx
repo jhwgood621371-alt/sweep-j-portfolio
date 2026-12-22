@@ -12,6 +12,7 @@ describe('Link-in-bio home page', () => {
     expect(screen.getByRole('heading', { name: hero.name })).toBeInTheDocument();
     const expected: [string, string][] = [
       ['Instagram', contact.instagramUrl],
+      ['TikTok', contact.tiktokUrl],
       ['Spotify', music.spotifyEmbedUrl.replace('/embed/', '/')],
       ['YouTube', music.youtubeUrl],
       ['SoundCloud', music.soundcloudUrl],

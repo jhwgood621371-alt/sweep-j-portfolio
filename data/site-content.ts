@@ -51,6 +51,7 @@ export interface SiteContent {
     headline: string;
     email: string;
     instagramUrl: string;
+    tiktokUrl: string;
   };
   footer: {
     bookingCta: string;
@@ -120,6 +121,7 @@ export const siteContent: SiteContent = {
     headline: "Let's move the room",
     email: 'sweepj.kr@gmail.com',
     instagramUrl: 'https://www.instagram.com/sweepj_/',
+    tiktokUrl: 'https://www.tiktok.com/@sweepj_',
   },
   footer: {
     bookingCta: 'Open for bookings, collabs or headline sets.',

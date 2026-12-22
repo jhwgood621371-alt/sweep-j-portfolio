@@ -14,6 +14,7 @@ export default function LinksPage() {
   const [featured, second, ...rest] = links.releases;
   const socials = [
     { icon: 'instagram', label: 'Instagram', href: contact.instagramUrl },
+    { icon: 'tiktok', label: 'TikTok', href: contact.tiktokUrl },
     { icon: 'spotify', label: 'Spotify', href: music.spotifyEmbedUrl.replace('/embed/', '/') },
     { icon: 'youtube', label: 'YouTube', href: music.youtubeUrl },
     { icon: 'soundcloud', label: 'SoundCloud', href: music.soundcloudUrl },
