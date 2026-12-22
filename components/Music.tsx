@@ -7,7 +7,7 @@ import { Reveal } from './Reveal';
 import { ParticleNetwork } from './ParticleNetwork';
 import { SectionHeader } from './SectionHeader';
 
-export const platforms = [
+const platforms = [
   {
     key: 'spotify',
     cta: 'Open on Spotify',

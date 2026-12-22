@@ -21,7 +21,11 @@ footer text. Never hardcode user-facing copy elsewhere; add a field to
 
 ## Architecture
 
-`app/page.tsx` renders, in order: `IntroSequence` (first-visit boot animation,
+`app/page.tsx` (`/`) is a light hoo.be-style link-in-bio card (Poppins, white
+rounded card, release cards from `siteContent.links.releases`, Spotify embed);
+it does not use the design system below. `/links` redirects to it.
+
+`app/full/page.tsx` (`/full`) is the full portfolio and renders, in order: `IntroSequence` (first-visit boot animation,
 gated on `sessionStorage.introPlayed`) → `Nav` (fixed top bar + fullscreen
 mobile menu) → six sections in `<main>`: `Hero` (`h-screen`), then a
 `Marquee` genre band (words in `siteContent.marquee`), then `About`, `Music`,
@@ -49,8 +53,8 @@ and button/card labels. Buttons and cards use the `.pixel-notch` clip-path
 in place of the old flat `border` style; it drives the Hero PLAY SET button,
 stat chips, Music platform cards and Spotify embed wrapper, Gallery
 thumbnails, and Tour rows/Tickets button. A persistent `.scanline-overlay`
-(fixed, full-viewport, `app/layout.tsx`) draws faint horizontal scanlines
-over the whole site, and section `h2` labels plus the Hero `WANTS`/`MOVES`
+(fixed, full-viewport, `app/full/page.tsx`) draws faint horizontal scanlines
+over the full portfolio, and section `h2` labels plus the Hero `WANTS`/`MOVES`
 words carry `.flicker-text`, a subtle `pixel-flicker` keyframe animation
 (brief opacity dip + violet/indigo chromatic-aberration text-shadow every
 ~6s) that's disabled under `prefers-reduced-motion`.

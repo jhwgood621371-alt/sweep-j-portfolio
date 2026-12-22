@@ -28,8 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="bg-black text-white antialiased font-sans">
-        <div className="scanline-overlay" aria-hidden="true" />
+      <body className="bg-[#E1E8F0] text-white antialiased has-[#hero]:bg-black font-sans">
         {children}
       </body>
     </html>

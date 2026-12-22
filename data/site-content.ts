@@ -10,6 +10,12 @@ export interface GalleryImage {
   alt: string;
 }
 
+export interface Release {
+  title: string;
+  coverSrc: string;
+  url: string;
+}
+
 export interface SiteContent {
   hero: {
     name: string;
@@ -50,10 +56,13 @@ export interface SiteContent {
     bookingCta: string;
     statsLine: string;
   };
-  /** Link-in-bio page at /links (Instagram bio target). */
+  /** Link-in-bio home page at / (Instagram bio target). */
   links: {
-    instagramCta: string;
+    avatarSrc: string;
+    quote: string;
     siteCta: string;
+    /** Card layout by position: 1st large, 2nd wide row, the rest a two-column grid. */
+    releases: Release[];
   };
 }
 
@@ -117,7 +126,30 @@ export const siteContent: SiteContent = {
     statsLine: '9 years active • Tech House & Trance • Seoul-based',
   },
   links: {
-    instagramCta: 'Follow on Instagram',
+    avatarSrc: '/assets/avatar.jpg',
+    quote: "Everyone wants. Everyone's one.",
     siteCta: 'Full site',
+    releases: [
+      {
+        title: 'Sweep J - Una Dos Tres (ROSA)',
+        coverSrc: '/assets/releases/una-dos-tres.jpg',
+        url: 'https://open.spotify.com/album/7LlTg412D2hhiu2Pi7uTgj',
+      },
+      {
+        title: 'Sweep J, RAVEN(KOR) - Time',
+        coverSrc: '/assets/releases/time.jpg',
+        url: 'https://open.spotify.com/album/3dZm2Cx0qYk5YOoOajdpnm',
+      },
+      {
+        title: 'Sweep J, CueE - One Two',
+        coverSrc: '/assets/releases/one-two.jpg',
+        url: 'https://open.spotify.com/album/1vmxZLGD1M7SC9rQ2BOlpz',
+      },
+      {
+        title: 'Sweep J, SIRO - Synergy',
+        coverSrc: '/assets/releases/synergy.jpg',
+        url: 'https://open.spotify.com/track/6hMVojmgj3YbvEcTyaFtdU',
+      },
+    ],
   },
 };
